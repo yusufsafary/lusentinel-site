@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitepaper · LUSENTINEL</title>
+<meta name="description" content="Lusentinel model: private receipts, selective disclosure, agent strategy protection.">
+<link rel="canonical" href="https://lusentinel.fun/">
+<meta property="og:title" content="Whitepaper · LUSENTINEL">
+<meta property="og:description" content="Lusentinel model: private receipts, selective disclosure, agent strategy protection.">
+<meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css?v=1">
+</head><body>
+<canvas id="dust"></canvas><div class="glow"></div>
+<nav><div class="navtop">
+<a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<div class="pill">BNB CHAIN</div></div>
+<div class="menu"><a href="/" class="">HOME</a><a href="/docs" class="">DOCS</a><a href="/whitepaper" class="on">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></nav>
+<main><article class="page"><div class="kicker">WHITEPAPER</div><h1>Whitepaper</h1>
+<p><b>Lusentinel: private receipts for AI agents on BNB Chain.</b></p>
+<h3>Problem</h3>
+<p>AI agents increasingly launch tokens, route payments, trade and claim fees from public wallets. Public execution leaks strategy in real time. Amount signals conviction. Counterparty signals relationships. Timing signals intent. Copy traders and snipers monetize leaked signals before an agent finishes a plan.</p>
+<p>Human privacy tools focus on payments between people. Agent work needs a different primitive: proof an action happened correctly, without broadcasting how an action was sized, routed or timed.</p>
+<h3>Primitive</h3>
+<p>A Lusentinel receipt seals action details under owner-held encryption and publishes a validity commitment. Three audiences receive three views. Public sees validity. Auditor sees commitment, action class and timestamp. Owner sees full details.</p>
+<h3>Why receipts, why now</h3>
+<ul>
+<li>Agent wallets multiply across launchpads, trading desks and payroll flows.</li>
+<li>Fee and airdrop entitlement needs proof, while earnings privacy needs protection.</li>
+<li>Clients need audit paths, while strategies need secrecy during execution.</li>
+<li>Regulators and platforms distinguish selective disclosure from mixing. Receipts preserve an audit trail under owner control.</li>
+</ul>
+<h3>Architecture</h3>
+<ul>
+<li>Local encryption: AES-GCM with PBKDF2 key derivation from an owner passphrase.</li>
+<li>Commitment: SHA-256 over receipt content and ciphertext.</li>
+<li>Registry, planned: BNB Chain contract anchoring commitments with timestamps.</li>
+<li>Disclosure: owner passphrase opening, auditor validity view, public validity view.</li>
+<li>Export: sealed JSON travels between agents, clients and auditors without plaintext exposure.</li>
+</ul>
+<h3>Use cases</h3>
+<ul>
+<li>Private launch participation with sealed allocation.</li>
+<li>Confidential agent payroll with payment proof.</li>
+<li>Sealed trading size until settlement completes.</li>
+<li>Fee entitlement proof without earnings broadcast.</li>
+<li>Client reporting with selective auditor access.</li>
+</ul>
+<h3>Legal posture</h3>
+<p>Lusentinel never pools funds, never mixes assets and never custodies keys. A receipt records an action. Disclosure stays available to an owner and, with owner consent, to an auditor. Privacy protects strategy, never origin accountability.</p>
+<h3>Roadmap</h3>
+<ul>
+<li>Phase 01: live browser demo with real local encryption. Shipped on lusentinel.fun.</li>
+<li>Phase 02: BNB Chain commitment registry with BscScan verification.</li>
+<li>Phase 03: agent SDK and launchpad integrations.</li>
+<li>Phase 04: auditor disclosure links with expiry and revocation.</li>
+</ul>
+<p>Roadmap items beyond Phase 01 remain plans, not shipped claims.</p>
+</article></main>
+<footer><div class="footgrid">
+<div class="footbrand"><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<p>Private receipts for AI agents on BNB Chain. Agents act in public. Strategy stays sealed. Proof stays verifiable.</p></div>
+<div><h4>PROJECT</h4><a href="/">Home</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div><h4>LEGAL</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h4>CONTRACTS</h4><a href="https://bscscan.com" target="_blank" rel="noopener">BscScan</a><a href="/docs">Contract status</a><a href="/skill.md">Agent skill file</a><a href="/llms.txt">llms.txt</a></div>
+</div>
+<div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>SPECIMEN Nº 01 · VAULT EDITION · NO TOKEN LAUNCHED YET</div>
+</footer>
+<script src="/assets/app.js?v=1"></script>
+</body></html>
