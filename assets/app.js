@@ -138,4 +138,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(spec&&matchMedia('(pointer:fine)').matches){spec.addEventListener('pointermove',e=>{const r=spec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;spec.style.transform='perspective(1000px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg)';if(eye)eye.style.translate=(x*10)+'px '+(y*8)+'px';});spec.addEventListener('pointerleave',()=>{spec.style.transform='';if(eye)eye.style.translate='';});}
  const seal=document.getElementById('sealBtn');
  if(seal){const old=seal.onclick;seal.onclick=async()=>{await old();setTimeout(()=>toast('Receipt sealed in gold wax'),950);};}
+
+ const mbar=document.createElement('div');mbar.className='mobile-bar';
+ mbar.innerHTML='<a href="/#seal">Seal a receipt</a><span>Demo live<br>BNB Chain</span>';
+ document.body.appendChild(mbar);
+ const exhibit=document.getElementById('seal');
+ if(exhibit&&matchMedia('(max-width:899px)').matches){
+  new IntersectionObserver(es=>es.forEach(e=>mbar.classList.toggle('hide',e.isIntersecting)),{threshold:.08}).observe(exhibit);
+ }
 });
