@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(clock)setInterval(()=>{clock.textContent=new Date().toUTCString().slice(17,25)+' UTC';},1000);
  document.querySelectorAll('#amountChips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#amountChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=document.getElementById('fAmount');if(f)f.value=b.dataset.amt;toast('Amount set · '+b.dataset.amt+' BNB');});
  const pass=document.getElementById('fPass'),meter=document.getElementById('passMeter'),pl=document.getElementById('passLabel');
- if(pass)pass.addEventListener('input',()=>{const v=pass.value;let sc=Math.min(100,v.length*9+(/[A-Z]/.test(v)?14:0)+(/[0-9]/.test(v)?14:0)+(/[^A-Za-z0-9]/.test(v)?18:0));if(meter)meter.style.width=sc+'%';if(pl)pl.textContent='SEAL STRENGTH · '+(sc===0?'EMPTY':sc<35?'LIGHT WAX':sc<70?'FIRM SEAL':'VAULT GRADE');});
+ if(pass)pass.addEventListener('input',()=>{const v=pass.value;let sc=Math.min(100,v.length*9+(/[A-Z]/.test(v)?14:0)+(/[0-9]/.test(v)?14:0)+(/[^A-Za-z0-9]/.test(v)?18:0));if(meter)meter.style.width=sc+'%';if(pl)pl.textContent='SEAL STRENGTH · '+(sc===0?'EMPTY':sc<35?'LIGHT WAX':sc<70?'FIRM SEAL':'PRESS GRADE');});
  const act=document.getElementById('fAction'),ra=document.getElementById('rAction');
  if(act&&ra)act.addEventListener('change',()=>{ra.textContent=act.value;ra.closest('.rrow').classList.add('flash');setTimeout(()=>ra.closest('.rrow').classList.remove('flash'),600);});
  const copy=document.getElementById('copyBtn');
