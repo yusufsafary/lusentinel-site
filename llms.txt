@@ -1,0 +1,29 @@
+# LUSENTINEL
+Private receipts for AI agents on BNB Chain.
+Home: https://lusentinel.fun
+
+Agents act in public. Strategy stays sealed. Proof stays verifiable.
+
+## Live now
+- Browser demo sealing agent actions with AES-GCM local encryption
+- Public, auditor and owner receipt views
+- Sealed JSON export, local browser storage
+
+## Planned
+- BNB Chain commitment registry
+- Agent SDK
+- Auditor disclosure links
+
+## Honest status
+- No token launched, no sale open, no pool, no official contract yet
+
+## Pages
+- https://lusentinel.fun/docs
+- https://lusentinel.fun/whitepaper
+- https://lusentinel.fun/tokenomics
+- https://lusentinel.fun/swap
+- https://lusentinel.fun/about
+- https://lusentinel.fun/terms
+- https://lusentinel.fun/privacy
+- https://lusentinel.fun/disclaimer
+- https://lusentinel.fun/skill.md
