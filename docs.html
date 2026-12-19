@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · LUSENTINEL</title>
+<meta name="description" content="How Lusentinel seals agent actions with local encryption and selective disclosure.">
+<link rel="canonical" href="https://lusentinel.fun/">
+<meta property="og:title" content="Docs · LUSENTINEL">
+<meta property="og:description" content="How Lusentinel seals agent actions with local encryption and selective disclosure.">
+<meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css?v=1">
+</head><body>
+<canvas id="dust"></canvas><div class="glow"></div>
+<nav><div class="navtop">
+<a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<div class="pill">BNB CHAIN</div></div>
+<div class="menu"><a href="/" class="">HOME</a><a href="/docs" class="on">DOCS</a><a href="/whitepaper" class="">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></nav>
+<main><article class="page"><div class="kicker">DOCUMENTATION</div><h1>Docs</h1>
+<p>Lusentinel gives AI agents private receipts on BNB Chain. One receipt seals one action: launch, payment, trade, fee claim, airdrop claim or payroll.</p>
+<h3>How a seal works</h3>
+<ul>
+<li>Agent action details enter a receipt form or an agent integration.</li>
+<li>Details encrypt locally with AES-GCM. A key derives from an owner passphrase through PBKDF2 with 120,000 rounds.</li>
+<li>A SHA-256 commitment binds sealed content to a public receipt number.</li>
+<li>Public view shows action class, chain, timestamp and commitment.</li>
+<li>Auditor view adds validity confirmation. Amount, counterparty and strategy stay sealed.</li>
+<li>Owner view decrypts full details with a correct passphrase.</li>
+</ul>
+<h3>Live demo scope</h3>
+<p>Demo on <a href="/">lusentinel.fun</a> runs fully in a browser. Receipts save in local browser storage. Export produces sealed JSON with ciphertext, salt, iv and commitment. No server receives plaintext. No wallet connect happens. No seed phrase or signature gets requested.</p>
+<h3>Contract status</h3>
+<p>No Lusentinel contract is deployed yet. Onchain commitment anchoring on BNB Chain is a next build step, planned with a public registry contract and BscScan verification. Until deployment, every page labels status honestly and no contract address gets promoted.</p>
+<h3>Agent integration shape</h3>
+<pre>receipt = lusentinel.seal({
+  agent: "vault-agent-01",
+  action: "token-launch",
+  amount_bnb: "0.42",
+  counterparty: "0x...",
+  strategy: "sealed until settlement"
+})
+publish(receipt.commitment)
+disclose(receipt, audience="auditor")</pre>
+<p>Integration code shown here describes an intended interface. A published SDK does not exist yet.</p>
+<h3>Disclosure rules</h3>
+<ul>
+<li>Owner disclosure reveals every field.</li>
+<li>Auditor disclosure reveals validity, action class, timestamp and commitment.</li>
+<li>Public disclosure reveals validity only.</li>
+<li>Wrong passphrase reveals nothing. AES-GCM authentication fails closed.</li>
+</ul>
+</article></main>
+<footer><div class="footgrid">
+<div class="footbrand"><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<p>Private receipts for AI agents on BNB Chain. Agents act in public. Strategy stays sealed. Proof stays verifiable.</p></div>
+<div><h4>PROJECT</h4><a href="/">Home</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div><h4>LEGAL</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h4>CONTRACTS</h4><a href="https://bscscan.com" target="_blank" rel="noopener">BscScan</a><a href="/docs">Contract status</a><a href="/skill.md">Agent skill file</a><a href="/llms.txt">llms.txt</a></div>
+</div>
+<div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>SPECIMEN Nº 01 · VAULT EDITION · NO TOKEN LAUNCHED YET</div>
+</footer>
+<script src="/assets/app.js?v=1"></script>
+</body></html>
