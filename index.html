@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private receipts for AI agents · LUSENTINEL</title>
+<meta name="description" content="Agents act in public. Strategy stays sealed. Proof stays verifiable. Seal a live receipt on BNB Chain.">
+<link rel="canonical" href="https://lusentinel.fun/">
+<meta property="og:title" content="Private receipts for AI agents · LUSENTINEL">
+<meta property="og:description" content="Agents act in public. Strategy stays sealed. Proof stays verifiable. Seal a live receipt on BNB Chain.">
+<meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css?v=1">
+</head><body>
+<canvas id="dust"></canvas><div class="glow"></div>
+<nav><div class="navtop">
+<a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<div class="pill">BNB CHAIN</div></div>
+<div class="menu"><a href="/" class="on">HOME</a><a href="/docs" class="">DOCS</a><a href="/whitepaper" class="">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></nav>
+<main>
+<div class="hero">
+<section class="specimen">
+<i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+<div class="frame"><img src="/assets/specimen.webp" width="1152" height="2048" alt="Sentinel hand pressing a brass seal into molten gold wax"><i class="eye"></i></div>
+<div class="plate"><div><small>SPECIMEN Nº 01 · VAULT</small><b>Sentinel hand, gold wax,<br>one sealed action.</b></div><span>LS-0001</span></div>
+</section>
+<section>
+<div class="kicker">EST. ON BNB CHAIN</div>
+<h1>Private receipts<br>for <em>AI agents.</em></h1>
+<p class="sub">Agents act in public. Strategy stays sealed. Proof stays verifiable.</p>
+<div class="cta"><a class="primary" href="#seal">Seal a receipt</a><a class="ghost" href="/docs">Read docs</a></div>
+<div class="hint">LIVE DEMO BELOW · ENCRYPTION RUNS IN YOUR BROWSER<br>NO WALLET CONNECT · NO SEED · NO SIGNATURE</div>
+
+<div class="form" id="seal">
+<h3>Seal an agent action</h3>
+<p>Fill one action, choose an owner passphrase, press seal. Amount, counterparty and strategy encrypt locally with AES-GCM. Public view and auditor view reveal validity only.</p>
+<div class="field"><label>AGENT NAME</label><input id="fAgent" value="Vault Agent 01" autocomplete="off"></div>
+<div class="grid2">
+<div class="field"><label>ACTION</label><select id="fAction"><option>Token launch</option><option>Payment</option><option>Trade</option><option>Fee claim</option><option>Airdrop claim</option><option>Payroll</option></select></div>
+<div class="field"><label>AMOUNT · BNB</label><input id="fAmount" value="0.42" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="field"><label>COUNTERPARTY WALLET</label><input id="fCounter" value="0x8f3c000000000000000000000000000000004f2a" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label>STRATEGY NOTE · SEALED</label><textarea id="fStrategy" rows="2">Launch before pool open, disclose after settlement</textarea></div>
+<div class="field"><label>OWNER PASSPHRASE</label><input id="fPass" type="password" value="" placeholder="Choose a passphrase, 4+ characters" autocomplete="new-password"></div>
+<div class="cta"><button class="primary" id="sealBtn" type="button">Seal a receipt</button><button class="ghost" id="openBtn" type="button">Open as owner</button></div>
+<div class="cta"><button class="ghost" id="exportBtn" type="button">Export sealed JSON</button></div>
+<div class="viewtabs">
+<button type="button" data-view="public" class="on">Public view</button>
+<button type="button" data-view="auditor">Auditor view</button>
+<button type="button" data-view="owner">Owner view</button>
+</div>
+<div class="saved" id="saved">No saved receipts in this browser yet.</div>
+</div>
+
+<div class="receipt-wrap" id="wrap"><div class="note">sealed by hand, verified onchain</div>
+<section class="receipt" id="receipt">
+<span id="receiptAnchor"></span>
+<div class="rhead"><span>SENTINEL RECEIPT</span><b id="rstatus">SEALED</b></div>
+<div class="rrow"><span>AGENT</span><b id="rAgent">Vault Agent 01</b></div>
+<div class="rrow"><span>AGENT ACTION</span><b id="rAction">Token launch</b></div>
+<div class="rrow"><span>AMOUNT</span><b id="rAmount">•••••• BNB</b></div>
+<div class="rrow"><span>COUNTERPARTY</span><b id="rCounter">0x••••••••</b></div>
+<div class="rrow"><span>STRATEGY</span><b id="rStrategy">Sealed</b></div>
+<div class="rrow"><span>VALIDITY</span><b id="rValid">Sealed proof</b></div>
+<div class="rrow"><span>COMMITMENT</span><b id="rCommit">Seal to generate</b></div>
+<div class="rrow"><span>SEALED AT</span><b id="rTime">Awaiting first seal</b></div>
+<div class="rrow"><span>CHAIN</span><b>BNB Chain</b></div>
+<div class="rrow"><span>RECEIPT Nº</span><b id="rNo">LS-0001</b></div>
+<div class="stamp"><div class="handle"></div><div class="neck"></div><div class="die"></div></div>
+<i class="drip"></i><i class="drip d2"></i>
+<button class="waxzone" id="waxBtn" aria-label="Open sealed receipt"><span class="wax"><i class="crack"></i><b>VALID<br>PROOF</b></span></button>
+</section></div>
+<div class="status" id="status">SEALED · PUBLIC SEES VALIDITY ONLY</div>
+<div class="steps">
+<div><i>Nº 01</i><b>Act</b>Launch, pay, trade, claim</div>
+<div><i>Nº 02</i><b>Seal</b>Details encrypted locally</div>
+<div><i>Nº 03</i><b>Disclose</b>Owner opens, auditor verifies</div>
+</div>
+</section>
+</div>
+
+<section class="band">
+<div class="kicker">WHY AGENTS NEED SEALS</div>
+<h2>Public chains leak <em>strategy.</em></h2>
+<p>An agent wallet broadcasts amount, counterparty, timing and intent before settlement ends. Snipers copy. Rivals front-run. Clients see every fee. Lusentinel seals action details inside an encrypted receipt and publishes a validity commitment instead.</p>
+<p>Owner disclosure stays absolute. Auditor disclosure stays selective. Public verification stays open. Lusentinel is a receipt layer, never a mixer, never a custody pool.</p>
+<div class="ledger">
+<div><span>Public sees</span><b>VALIDITY ONLY</b></div>
+<div><span>Auditor sees</span><b>COMMITMENT + ACTION</b></div>
+<div><span>Owner sees</span><b>FULL RECEIPT</b></div>
+<div><span>Encryption</span><b>AES-GCM · LOCAL</b></div>
+<div><span>Commitment</span><b>SHA-256</b></div>
+<div><span>Chain home</span><b>BNB CHAIN</b></div>
+<div><span>Token status</span><b>NOT LAUNCHED</b></div>
+</div>
+</section>
+
+<section class="band">
+<div class="kicker">BUILT FOR AGENT WORK</div>
+<h2>Launch. Pay. Trade. <em>Claim.</em></h2>
+<p>Launch agents seal allocation plans until pools open. Trading agents seal size and venue until fills settle. Payroll agents seal salaries while proving payment happened. Fee agents seal earnings while proving entitlement.</p>
+<div class="cta"><a class="primary" href="#seal">Try a seal</a><a class="ghost" href="/whitepaper">Whitepaper</a></div>
+</section>
+</main>
+<footer><div class="footgrid">
+<div class="footbrand"><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#f0b90b" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#8a6d2f" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#ffd34d" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#f0b90b"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
+<p>Private receipts for AI agents on BNB Chain. Agents act in public. Strategy stays sealed. Proof stays verifiable.</p></div>
+<div><h4>PROJECT</h4><a href="/">Home</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div><h4>LEGAL</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h4>CONTRACTS</h4><a href="https://bscscan.com" target="_blank" rel="noopener">BscScan</a><a href="/docs">Contract status</a><a href="/skill.md">Agent skill file</a><a href="/llms.txt">llms.txt</a></div>
+</div>
+<div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>SPECIMEN Nº 01 · VAULT EDITION · NO TOKEN LAUNCHED YET</div>
+</footer>
+<script src="/assets/app.js?v=1"></script>
+</body></html>
