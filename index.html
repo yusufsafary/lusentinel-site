@@ -8,13 +8,13 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 </head><body>
 <div id="progress"></div>
 <nav>
 <div class="utility"><span>Vol. I · Nº 01</span><span><b>Private receipts</b> for AI agents</span><span>BNB Chain · Est. 2026</span></div>
 <div class="masthead"><a href="/"><span class="word">LU<i>SENTINEL</i></span><span class="tag" style="display:block">Sealed by hand · Verified onchain</span></a></div>
-<div class="menu"><a href="/" class="on">HOME</a><a href="/docs" class="">DOCS</a><a href="/whitepaper" class="">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></nav>
+</nav><div class="menu-wrap"><div class="menu"><a href="/" class="on" aria-current=page>HOME</a><a href="/docs" class="">DOCS</a><a href="/whitepaper" class="">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></div>
 <main>
 <section class="lead">
 <div class="kicker">Private receipts for AI agents</div>
@@ -27,7 +27,7 @@
 
 <figure class="plate-wrap">
 <div class="specimen">
-<div class="frame"><img src="/assets/specimen.webp" width="1152" height="2048" alt="Sentinel hand pressing a brass seal into molten gold wax"><i class="eye"></i></div>
+<div class="frame"><img src="/assets/specimen.webp?v=5" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
 <figcaption class="caption"><span class="fig">FIG. 1</span><p>Sentinel hand, gold wax, one sealed action. A brass press closes over an agent receipt; amount, counterparty and strategy disappear under wax, validity remains on record.</p><span class="credit">Plate Nº 01</span></figcaption>
 </div>
 </figure>
@@ -46,19 +46,19 @@
 <div class="form">
 <div class="form-head"><h3>Application to seal</h3><span class="form-no">FORM LS-01</span></div>
 <p>Printed fields, digital wax. Nothing typed here leaves your browser.</p>
-<div class="field"><label>Agent name</label><input id="fAgent" value="Sentinel Agent 01" autocomplete="off"></div>
+<div class="field"><label for="fAgent">Agent name</label><input id="fAgent" value="Sentinel Agent 01" autocomplete="off"></div>
 <div class="grid2">
-<div class="field"><label>Action</label><select id="fAction"><option>Token launch</option><option>Payment</option><option>Trade</option><option>Fee claim</option><option>Airdrop claim</option><option>Payroll</option></select></div>
-<div class="field"><label>Amount · BNB</label><input id="fAmount" value="0.42" inputmode="decimal" autocomplete="off"></div>
+<div class="field"><label for="fAction">Action</label><select id="fAction"><option>Token launch</option><option>Payment</option><option>Trade</option><option>Fee claim</option><option>Airdrop claim</option><option>Payroll</option></select></div>
+<div class="field"><label for="fAmount">Amount · BNB</label><input id="fAmount" value="0.42" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="chips" id="amountChips"><button type="button" data-amt="0.10">0.10 BNB</button><button type="button" data-amt="0.42" class="on">0.42 BNB</button><button type="button" data-amt="1.00">1.00 BNB</button><button type="button" data-amt="4.20">4.20 BNB</button></div>
-<div class="field"><label>Counterparty wallet</label><input id="fCounter" value="0x8f3c000000000000000000000000000000004f2a" autocomplete="off" spellcheck="false"></div>
-<div class="field"><label>Strategy note · Sealed</label><textarea id="fStrategy" rows="2">Launch before pool open, disclose after settlement</textarea></div>
-<div class="field"><label>Owner passphrase</label><input id="fPass" type="password" value="" placeholder="Choose a passphrase, 4+ characters" autocomplete="new-password"><div class="meter"><i id="passMeter"></i></div><div class="meterlabel" id="passLabel">SEAL STRENGTH · EMPTY</div></div>
+<div class="field"><label for="fCounter">Counterparty wallet</label><input id="fCounter" value="0x8f3c000000000000000000000000000000004f2a" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="fStrategy">Strategy note · Sealed</label><textarea id="fStrategy" rows="2">Launch before pool open, disclose after settlement</textarea></div>
+<div class="field"><label for="fPass">Owner passphrase</label><input id="fPass" type="password" value="" placeholder="Choose a passphrase, 4+ characters" autocomplete="new-password"><div class="meter"><i id="passMeter"></i></div><div class="meterlabel" id="passLabel">SEAL STRENGTH · EMPTY</div></div>
 <div class="cta"><button class="primary" id="sealBtn" type="button">Seal a receipt</button><button class="ghost" id="openBtn" type="button">Open as owner</button></div>
 <div class="cta"><button class="ghost" id="exportBtn" type="button">Export sealed JSON</button><button class="ghost" id="copyBtn" type="button">Copy commitment</button></div>
 <div class="clock">Press clock · <b id="utcClock">--:--:-- UTC</b></div>
-<div class="viewtabs">
+<div class="viewtabs" role="group" aria-label="Receipt view">
 <button type="button" data-view="public" class="on">Public</button>
 <button type="button" data-view="auditor">Auditor</button>
 <button type="button" data-view="owner">Owner</button>
@@ -85,7 +85,7 @@
 <i class="drip"></i><i class="drip d2"></i>
 <button class="waxzone" id="waxBtn" aria-label="Open sealed receipt"><span class="wax"><i class="crack"></i><b>VALID<br>PROOF</b></span></button>
 </section></div>
-<div class="status" id="status">SEALED · PUBLIC SEES VALIDITY ONLY</div>
+<div class="status" id="status" role="status" aria-live="polite">SEALED · PUBLIC SEES VALIDITY ONLY</div>
 <div class="steps">
 <div><i>1</i><b>Act</b>Launch, pay, trade, claim</div>
 <div><i>2</i><b>Seal</b>Details encrypted locally</div>
@@ -145,5 +145,5 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/app.js?v=4"></script>
+<script src="/assets/app.js?v=5"></script>
 </body></html>
