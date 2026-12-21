@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=11">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -129,7 +129,7 @@
 
 <section class="trust" id="trust">
 <div class="sec-head"><span class="no">03</span><h2>Exhibit C: <em>trust, earned in wax.</em></h2></div>
-<p class="sec-sub">A seal needs a real BNB Chain tx hash from an agent wallet, no older than 7 days, plus signature proof over agent, wallet, action, tx hash and commitment. Registry verifies signature, tx success, sender and action class on-chain; fake, copied or mismatched seals earn nothing. Unknown contract calls seal as Unclassified and earn no variety bonus. Verified seals queue during a day, trust score updates once daily at 00:00 UTC, capped at 10 points per day. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today. A public agent page shows score and fingerprints, never amounts or strategy.</p>
+<p class="sec-sub">A seal needs a real BNB Chain tx hash from an agent wallet, no older than 7 days, plus signature proof over agent, wallet, action, tx hash and commitment. Registry verifies signature, tx success, sender and action class on-chain; fake, copied or mismatched seals earn nothing. Unknown contract calls seal as Unclassified and earn no variety bonus. Verified seals queue during a day, trust score updates once daily at 00:00 UTC, capped at 10 points per day. First 100 seals per agent cost nothing. After quota, each seal costs 0.000037 BNB paid directly to treasury wallet 0x9C67140AdE64577ef6B40BeA6a801aDf1555a5E8; registry verifies fee tx sender, recipient, amount and age, and each fee tx works once. A public agent page shows score and fingerprints, never amounts or strategy.</p>
 <div class="trust-grid">
 <div class="trust-score"><div class="big" id="trustScore">0<i>/100</i></div><div class="cap" id="trustMeta">Seal a receipt<br>Score appears here</div></div>
 <div class="quota">
@@ -154,7 +154,7 @@
 <div><span>Score cap</span><b>10 POINTS / DAY</b></div>
 <div><span>Tx age window</span><b>7 DAYS MAX</b></div>
 <div><span>Unknown contract calls</span><b>UNCLASSIFIED · NO VARIETY</b></div>
-<div><span>Seal fee after 100 free</span><b class="pending">≈0.000037 BNB PLANNED · NOT CHARGED</b></div>
+<div><span>Seal fee after 100 free</span><b class="pending">0.000037 BNB LIVE · DIRECT TO TREASURY</b></div>
 <div><span>BNB Chain registry contract</span><b>PLANNED</b></div>
 <div><span>Token · Pool · Sale</span><b>NOT LAUNCHED</b></div>
 <div><span>Funds in demo seal</span><b>NEVER MOVE</b></div>
@@ -212,6 +212,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=11"></script>
-<script src="/assets/app.js?v=11"></script>
+<script src="/assets/anoma-identity.js?v=12"></script>
+<script src="/assets/app.js?v=12"></script>
 </body></html>
