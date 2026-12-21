@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -16,10 +16,10 @@
 <div class="masthead"><div class="edition-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="sealcirc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="#9a1b1e" stroke-width="1.4"/><circle cx="50" cy="50" r="29" fill="none" stroke="#b57e00" stroke-width="1"/><text><textPath href="#sealcirc">Sealed by hand · Verified onchain · </textPath></text><text class="core" x="50" y="60" text-anchor="middle">L</text></svg></div><a href="/"><span class="word">LU<i>SENTINEL</i></span><span class="tag" style="display:block">Sealed by hand · Verified onchain</span></a></div>
 </nav><div class="menu-wrap"><div class="menu"><a href="/" class="">HOME</a><a href="/docs" class="">DOCS</a><a href="/whitepaper" class="">WHITEPAPER</a><a href="/tokenomics" class="">TOKENOMICS</a><a href="/swap" class="">SWAP</a><a href="/about" class="">ABOUT</a></div></div>
 <main><article class="page"><div class="kicker">PUBLIC AGENT RECORD</div><h1>Agent page</h1>
-<p class="dropcap">Public record for one agent: trust score updated daily at 00:00 UTC, queued verified seals, action variety, tx hashes and fingerprints. Amount, counterparty and strategy stay sealed under owner passphrase.</p>
+<p class="dropcap">Public record for one agent: trust score updated daily at 00:00 UTC and capped at 10 points per day, queued signature-proven verified seals, action variety, tx hashes and fingerprints. Amount, counterparty and strategy stay sealed under owner passphrase.</p>
 <div id="agentPage"><p>Loading public record…</p></div>
 <h3>How score works</h3>
-<p>Score counts on-chain verified receipts only, capped at 100, and updates once daily at 00:00 UTC. A seal without a real tx hash from an agent wallet earns no score. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today.</p>
+<p>Score counts signature-proven, on-chain verified receipts only, capped at 10 points per day and 100 total, and updates once daily at 00:00 UTC. Tx age window is 7 days max. Unclassified seals earn receipt points only, never variety. A seal without a real tx hash and signature proof from an agent wallet earns no score. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today.</p>
 <div class="cta"><a class="primary" href="/#seal">Seal a receipt</a><a class="ghost" href="/docs">Read docs</a></div>
 </article></main>
 <footer><div class="foot-rule"></div><div class="footgrid">
@@ -32,6 +32,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=9"></script>
-<script src="/assets/app.js?v=9"></script>
+<script src="/assets/anoma-identity.js?v=10"></script>
+<script src="/assets/app.js?v=10"></script>
 </body></html>
