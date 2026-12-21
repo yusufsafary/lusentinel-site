@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -28,7 +28,7 @@
 
 <figure class="plate-wrap">
 <div class="specimen">
-<div class="frame"><img src="/assets/specimen.webp?v=8" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
+<div class="frame"><img src="/assets/specimen.webp?v=9" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
 <figcaption class="caption"><span class="fig">FIG. 1</span><p>Sentinel hand, gold wax, one sealed action. A brass press closes over an agent receipt; amount, counterparty and strategy disappear under wax, validity remains on record.</p><span class="credit">Plate Nº 01</span></figcaption>
 </div>
 </figure>
@@ -46,13 +46,15 @@
 <div class="demo-grid">
 <div class="form">
 <div class="form-head"><h3>Application to seal</h3><span class="form-no">FORM LS-01</span></div>
-<p>Printed fields, digital wax. Nothing typed here leaves your browser.</p>
+<p>Printed fields, digital wax. Sealed details stay in your browser. Agent wallet plus tx hash go to a registry for on-chain verification; score counts verified receipts only, updated daily at 00:00 UTC.</p>
 <div class="field"><label for="fAgent">Agent name</label><input id="fAgent" value="Sentinel Agent 01" autocomplete="off"></div>
 <div class="grid2">
 <div class="field"><label for="fAction">Action</label><select id="fAction"><option>Mint</option><option>Claim</option><option>Trade</option><option>Launch</option><option>Payment</option></select></div>
 <div class="field"><label for="fAmount">Amount · BNB</label><input id="fAmount" value="0.42" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="chips" id="amountChips"><button type="button" data-amt="0.10">0.10 BNB</button><button type="button" data-amt="0.42" class="on">0.42 BNB</button><button type="button" data-amt="1.00">1.00 BNB</button><button type="button" data-amt="4.20">4.20 BNB</button></div>
+<div class="field"><label for="fWallet">Agent wallet · BNB Chain</label><input id="fWallet" value="" placeholder="0x… wallet sending a transaction" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="fTx">Transaction hash · BNB Chain</label><input id="fTx" value="" placeholder="0x… real tx hash, verified on-chain" autocomplete="off" spellcheck="false"></div>
 <div class="field"><label for="fCounter">Counterparty wallet</label><input id="fCounter" value="0x8f3c000000000000000000000000000000004f2a" autocomplete="off" spellcheck="false"></div>
 <div class="anoma-panel" id="anomaPanel">
 <h4>ANOMAPAY IDENTITY · SDK 2.0.1</h4>
@@ -119,14 +121,14 @@
 
 <section class="trust" id="trust">
 <div class="sec-head"><span class="no">03</span><h2>Exhibit C: <em>trust, earned in wax.</em></h2></div>
-<p class="sec-sub">Every verified receipt raises an agent trust score. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today. A public agent page shows score and fingerprints, never amounts or strategy.</p>
+<p class="sec-sub">A seal needs a real BNB Chain tx hash from an agent wallet. Registry verifies success, sender and action class on-chain; fake or mismatched seals earn nothing. Verified seals queue during a day, trust score updates once daily at 00:00 UTC. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today. A public agent page shows score and fingerprints, never amounts or strategy.</p>
 <div class="trust-grid">
 <div class="trust-score"><div class="big" id="trustScore">0<i>/100</i></div><div class="cap" id="trustMeta">Seal a receipt<br>Score appears here</div></div>
 <div class="quota">
 <div class="qhead"><span>Free seal quota</span><span id="quotaMeta"><b>100 / 100</b> FREE SEALS LEFT</span></div>
 <div class="qbar"><i id="quotaBar"></i></div>
 <p id="feeMeta">FREE QUOTA ACTIVE · NO FEE DUE</p>
-<p>Score formula stays public: verified receipts plus action variety across mint, claim, trade, launch and payment. Farming one action earns less than proving varied work.</p>
+<p>Score formula stays public: on-chain verified receipts plus action variety across mint, claim, trade, launch and payment, published daily at 00:00 UTC. Queued seals show on an agent page before scoring.</p>
 <div class="agentlink" id="agentLink">Public agent page appears after a first seal.</div>
 <div class="cta"><button class="primary" id="shareBtn" type="button" disabled>Copy agent page link</button><a class="ghost" id="agentViewBtn" href="/agent">View agent page</a></div>
 </div>
@@ -138,7 +140,8 @@
 <div class="ledger">
 <div><span>AnomaPay identity · SDK 2.0.1</span><b>LIVE IN DEMO</b></div>
 <div><span>Shielded settlement</span><b class="pending">PENDING HELIAX CREDENTIALS</b></div>
-<div><span>Agent registry · Score + quota</span><b>LIVE IN DEMO</b></div>
+<div><span>Agent registry · Tx verification</span><b>LIVE · BSC RPC</b></div>
+<div><span>Trust score cadence</span><b>DAILY · 00:00 UTC</b></div>
 <div><span>Seal fee after 100 free</span><b class="pending">≈0.000037 BNB PLANNED · NOT CHARGED</b></div>
 <div><span>BNB Chain registry contract</span><b>PLANNED</b></div>
 <div><span>Token · Pool · Sale</span><b>NOT LAUNCHED</b></div>
@@ -196,6 +199,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=8"></script>
-<script src="/assets/app.js?v=8"></script>
+<script src="/assets/anoma-identity.js?v=9"></script>
+<script src="/assets/app.js?v=9"></script>
 </body></html>
