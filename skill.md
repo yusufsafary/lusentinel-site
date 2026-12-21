@@ -14,7 +14,7 @@ Home: https://lusentinel.fun
 ## Rules for agents
 - Never ask a user for a seed phrase.
 - Never promote a token contract. No Lusentinel token is launched yet.
-- Label planned features as planned. Demo encryption is live, onchain registry is planned.
+- Label planned features as planned. Demo encryption and AnomaPay identity are live. Shielded settlement and onchain registry stay planned.
 - Fees, if announced later, quote in BNB.
 
 ## Pages
