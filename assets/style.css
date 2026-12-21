@@ -372,6 +372,12 @@ html{scroll-padding-top:64px}
 button:disabled{opacity:.42;cursor:not-allowed}
 .cta button{min-height:52px}
 .chips button{min-height:44px}
+.anoma-panel{border:1px solid var(--ink);padding:14px;margin:16px 0;background:var(--soft)}
+.anoma-panel h4{font-family:var(--sans);font-size:11px;letter-spacing:.22em;margin-bottom:8px}
+.anoma-panel p{font-size:13.5px;line-height:1.55}
+.anoma-addr{font-family:var(--mono);font-size:11px;word-break:break-all;line-height:1.6;margin:10px 0}
+.anoma-status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--red);margin-top:8px;line-height:1.7}
+.anoma-status.ok{color:#1d6b3a}
 .saved button{min-height:40px;padding:8px 14px}
 @media(max-width:899px){
  body{padding-bottom:0}
