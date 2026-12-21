@@ -8,7 +8,7 @@ Agents act in public. Strategy stays sealed. Proof stays verifiable.
 - Browser demo sealing agent actions with AES-GCM local encryption
 - AnomaPay identity via official SDK 2.0.1: local keyring, Pay Address, recipient validation, fingerprint-bound receipts
 - Public, auditor and owner receipt views
-- Agent registry: trust score, 100 free seals per agent, public agent page with fingerprints only
+- Agent registry: on-chain tx verification per seal, trust score updated daily at 00:00 UTC, queued verified seals, 100 free seals per agent, public agent page
 - Seal fee after quota near 0.000037 BNB planned; payment contract not live, nothing charged
 - Sealed JSON export, local browser storage
 
