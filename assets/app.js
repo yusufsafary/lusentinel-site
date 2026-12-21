@@ -88,7 +88,7 @@ async function sealReceipt(){
  const commitment=await shaHex(JSON.stringify(data)+b64(cipher));
  current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain',payFingerprint:data.payFingerprint,recipientFingerprint:data.recipientFingerprint,anomaSdk:'2.0.1'};
  opened=null;view='public';
- const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));
+ const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));registerSeal(current,agent);
  setTimeout(()=>{render();renderSaved();const sb=$('sealBtn');if(sb)sb.disabled=false;},900);
 }
 async function openReceipt(){
@@ -143,6 +143,53 @@ document.addEventListener('DOMContentLoaded',()=>{
   x2.beginPath();x2.arc(p.x,p.y,p.r,0,6.29);x2.fillStyle='rgba(255,205,90,'+(p.o*tw)+')';x2.fill();}
   requestAnimationFrame(tick);})(0);
 });
+
+
+// v8 agent registry: score, quota, public page. Public data only, details stay sealed.
+const REGISTRY='https://lusentinel-registry.houseartbase.workers.dev';
+function agentSlug(n){return String(n||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48);}
+function renderTrust(d){
+ const sc=$('trustScore');if(!sc||!d)return;
+ sc.innerHTML=d.score+'<i>/100</i>';
+ $('trustMeta').textContent=d.agent+' · '+d.receipts+' VERIFIED RECEIPTS · '+(d.actions||[]).join(' · ').toUpperCase();
+ $('quotaBar').style.width=Math.min(100,d.receipts)+'%';
+ $('quotaMeta').innerHTML='<b>'+d.freeRemaining+' / 100</b> FREE SEALS LEFT';
+ $('feeMeta').textContent=d.freeRemaining>0?'FREE QUOTA ACTIVE · NO FEE DUE':'FREE QUOTA USED · FEE ≈0.000037 BNB PER SEAL · PAYMENT CONTRACT NOT LIVE · NOTHING CHARGED';
+ const link=location.origin+'/agent?id='+encodeURIComponent(d.id);
+ $('agentLink').textContent=link;
+ const sb=$('shareBtn');if(sb){sb.disabled=false;sb.onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};}
+ const av=$('agentViewBtn');if(av){av.href='/agent?id='+encodeURIComponent(d.id);}
+}
+async function registerSeal(rec,agent){
+ try{
+  const r=await fetch(REGISTRY+'/seal',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({agent,action:rec.action,commitment:rec.commitment,fingerprint:rec.payFingerprint})});
+  const d=await r.json();
+  if(r.ok){renderTrust(d);toast('Trust score updated · '+d.score+'/100');}
+  else if(d.score!==undefined){renderTrust(d);}
+ }catch(e){const q=$('quotaMeta');if(q)q.textContent='REGISTRY UNREACHABLE · RECEIPT STILL SEALED LOCALLY';}
+}
+async function loadAgentPage(){
+ const box=$('agentPage');if(!box)return;
+ const id=new URLSearchParams(location.search).get('id')||'';
+ if(!id){box.innerHTML='<p>Open an agent page from a sealed receipt on home page.</p>';return;}
+ try{
+  const r=await fetch(REGISTRY+'/agent/'+encodeURIComponent(id));
+  const d=await r.json();
+  if(!r.ok){box.innerHTML='<p>No public record found for agent id <b>'+id+'</b> yet. Seal a first receipt on home page.</p>';return;}
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML='<div class="trust-grid"><div class="trust-score"><div class="big">'+d.score+'<i>/100</i></div><div class="cap">Trust score<br>'+esc(d.agent)+'</div></div>'
+   +'<div class="quota"><div class="qhead"><span>Verified receipts</span><b>'+d.receipts+'</b></div>'
+   +'<div class="qhead"><span>Free seals left</span><b>'+d.freeRemaining+' / 100</b></div>'
+   +'<div class="qhead"><span>Actions proven</span><b>'+esc((d.actions||[]).join(' · '))+'</b></div>'
+   +'<div class="qhead"><span>AnomaPay fingerprint</span><b>'+esc(d.fingerprint||'pending')+'</b></div>'
+   +'<p>Score rises with verified receipts and action variety: mint, claim, trade, launch, payment. Amount, counterparty and strategy stay sealed. Public record shows fingerprints and validity only.</p>'
+   +'<div class="cta"><button class="primary" id="shareBtn2" type="button">Copy agent page link</button><a class="ghost" href="/#seal">Seal a receipt</a></div></div></div>'
+   +'<div class="agent-entries">'+(d.entries||[]).map(e=>'<div><b>'+esc(e.id)+' · '+esc(e.action.toUpperCase())+'</b><span>'+esc(e.commitment)+'…</span><span>'+new Date(e.ts).toISOString().slice(0,10)+' · '+esc(e.fee.toUpperCase())+'</span></div>').join('')+'</div>';
+  const b=$('shareBtn2');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};
+ }catch(e){box.innerHTML='<p>Registry unreachable right now. Try again shortly.</p>';}
+}
+document.addEventListener('DOMContentLoaded',loadAgentPage);
 
 // v2 interactivity
 function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
