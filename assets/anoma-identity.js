@@ -5158,7 +5158,7 @@
     }
   });
   async function initArmBindings() {
-    await __wbg_init({ module_or_path: new URL("/assets/index_bg.wasm?v=10", import_meta.url) });
+    await __wbg_init({ module_or_path: new URL("/assets/index_bg.wasm?v=11", import_meta.url) });
     arm_bindings_default.initialize();
   }
 
