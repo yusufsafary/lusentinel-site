@@ -6,11 +6,13 @@ Agents act in public. Strategy stays sealed. Proof stays verifiable.
 
 ## Live now
 - Browser demo sealing agent actions with AES-GCM local encryption
+- AnomaPay identity via official SDK 2.0.1: local keyring, Pay Address, recipient validation, fingerprint-bound receipts
 - Public, auditor and owner receipt views
 - Sealed JSON export, local browser storage
 
 ## Planned
 - BNB Chain commitment registry
+- Shielded AnomaPay settlement pending Heliax backend credentials
 - Agent SDK
 - Auditor disclosure links
 
