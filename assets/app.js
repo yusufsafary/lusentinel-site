@@ -11,7 +11,7 @@ async function shaHex(text){
  const h=await crypto.subtle.digest('SHA-256',enc.encode(text));
  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-let current=null,view='public',opened=null;
+let current=null,view='public',opened=null,anomaIdentity=null,anomaRecipient=null;
 function maskWallet(w){return w&&w.length>10?w.slice(0,6)+'••••'+w.slice(-4):'••••••••';}
 function render(){
  if(!current)return;
@@ -19,6 +19,7 @@ function render(){
  $('rNo').textContent=r.id;$('rAction').textContent=r.action;
  $('rTime').textContent=new Date(r.created).toUTCString().slice(0,25)+' UTC';
  $('rCommit').textContent=r.commitment.slice(0,18)+'…';
+ const ra=$('rAnoma');if(ra)ra.textContent=(view==='owner'&&opened&&opened.payAddress)?opened.payAddress.slice(0,14)+'…'+opened.payAddress.slice(-8):(r.payFingerprint?('FP '+r.payFingerprint):'Fingerprint pending');
  if(view==='owner'&&opened){
    $('rAmount').textContent=opened.amount+' BNB';
    $('rCounter').textContent=opened.counterparty;
@@ -62,6 +63,19 @@ async function sealReceipt(){
  const agent=$('fAgent').value.trim()||'Unnamed agent';
  const data={agent,action:$('fAction').value,amount:$('fAmount').value.trim()||'0',counterparty:$('fCounter').value.trim()||'0x0000000000000000000000000000000000000000',strategy:$('fStrategy').value.trim()||'Sealed strategy',created:Date.now()};
  const pass=$('fPass').value;
+ const recipRaw=($('fRecipient')?$('fRecipient').value.trim():'');
+ if(recipRaw){
+   const v=await window.LusentinelAnoma.validate(recipRaw);
+   if(!v.valid){$('status').textContent='RECIPIENT PAY ADDRESS INVALID · SEAL REFUSED';toast('Recipient Pay Address invalid');$('fRecipient').focus();return;}
+   anomaRecipient={payAddress:recipRaw,fingerprint:v.fingerprint};
+ } else anomaRecipient=null;
+ if(!anomaIdentity&&pass.length>=4){
+   try{anomaIdentity=await window.LusentinelAnoma.identityFromPassphrase(pass);renderAnoma();}catch(e){}
+ }
+ data.payAddress=anomaIdentity?anomaIdentity.payAddress:null;
+ data.payFingerprint=anomaIdentity?anomaIdentity.fingerprint:null;
+ data.recipientPayAddress=anomaRecipient?anomaRecipient.payAddress:null;
+ data.recipientFingerprint=anomaRecipient?anomaRecipient.fingerprint:null;
  const amt=parseFloat(data.amount);if(!isFinite(amt)||amt<=0){$('status').textContent='AMOUNT NEEDS A NUMBER ABOVE ZERO';toast('Amount needs a number above zero');$('fAmount').focus();return;}
  if(pass.length<4){$('status').textContent='OWNER PASSPHRASE NEEDS 4+ CHARACTERS';toast('Owner passphrase needs 4+ characters');$('fPass').focus();return;}
  const sb=$('sealBtn');if(sb)sb.disabled=true;
@@ -72,7 +86,7 @@ async function sealReceipt(){
  const key=await keyFrom(pass,salt);
  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
  const commitment=await shaHex(JSON.stringify(data)+b64(cipher));
- current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain'};
+ current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain',payFingerprint:data.payFingerprint,recipientFingerprint:data.recipientFingerprint,anomaSdk:'2.0.1'};
  opened=null;view='public';
  const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));
  setTimeout(()=>{render();renderSaved();const sb=$('sealBtn');if(sb)sb.disabled=false;},900);
@@ -92,8 +106,23 @@ function exportReceipt(){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=current.id.toLowerCase()+'-receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
  $('status').textContent='SEALED RECEIPT EXPORTED · DETAILS STAY ENCRYPTED';
 }
+function renderAnoma(){
+ const a=$('anomaAddr'),s=$('anomaStatus');if(!a||!s)return;
+ if(anomaIdentity){a.textContent='Pay Address · '+anomaIdentity.payAddress;s.textContent='ANOMAPAY IDENTITY READY · FP '+anomaIdentity.fingerprint+' · SETTLEMENT PENDING HELIAX CREDENTIALS';s.classList.add('ok');}
+}
+async function deriveAnoma(){
+ const pass=$('fPass').value;
+ if(pass.length<4){toast('Owner passphrase needs 4+ characters');$('fPass').focus();return;}
+ const b=$('anomaBtn');if(b)b.disabled=true;
+ try{anomaIdentity=await window.LusentinelAnoma.identityFromPassphrase(pass);renderAnoma();toast('AnomaPay identity derived locally');}
+ catch(e){const s=$('anomaStatus');if(s)s.textContent='ANOMAPAY SDK FAILED TO DERIVE IDENTITY';}
+ if(b)b.disabled=false;
+}
 document.addEventListener('DOMContentLoaded',()=>{
  if(!$('sealBtn'))return;
+ const ab=$('anomaBtn');if(ab)ab.onclick=deriveAnoma;
+ const ac=$('anomaCopy');if(ac)ac.onclick=async()=>{if(!anomaIdentity){toast('Derive identity first');return;}try{await navigator.clipboard.writeText(anomaIdentity.payAddress);toast('Pay Address copied');}catch(e){toast('Copy blocked by browser');}};
+ const fr=$('fRecipient');if(fr)fr.addEventListener('input',async()=>{const s=$('anomaStatus');const v=fr.value.trim();if(!v){renderAnoma();return;}const r=await window.LusentinelAnoma.validate(v);if(s){s.textContent=r.valid?('RECIPIENT PAY ADDRESS VALID · FP '+r.fingerprint):'RECIPIENT PAY ADDRESS INVALID';s.classList.toggle('ok',r.valid);}});
  $('sealBtn').onclick=sealReceipt;
  $('openBtn').onclick=openReceipt;
  $('exportBtn').onclick=exportReceipt;
