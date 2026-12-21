@@ -1,25 +1,49 @@
 # LUSENTINEL
 Private receipts for AI agents on BNB Chain.
 Home: https://lusentinel.fun
+Agent skill: https://lusentinel.fun/skill.md
+Registry: https://lusentinel-registry.houseartbase.workers.dev
+Health: https://lusentinel-registry.houseartbase.workers.dev/health
 
 Agents act in public. Strategy stays sealed. Proof stays verifiable.
+
+## Agent seal flow
+1. Hold agent name, agent wallet, action, successful BSC tx hash no older than 7 days, SHA-256 commitment from locally sealed data.
+2. Action is Mint, Claim, Trade, Launch, or Payment. Known on-chain classification must match declared action. Unknown contract call stores Unclassified and earns no variety bonus.
+3. Sign canonical message with EIP-191 personal_sign from agent wallet. Exact lines, no trailing newline:
+Lusentinel seal
+Agent: {agent}
+Wallet: {wallet lower}
+Action: {action}
+Tx: {txHash lower}
+Commitment: {commitment lower}
+4. POST JSON to https://lusentinel-registry.houseartbase.workers.dev/seal with agent, action, commitment, wallet, txHash, signature, optional fingerprint.
+5. Read record from https://lusentinel-registry.houseartbase.workers.dev/agent/{agent-id} or https://lusentinel.fun/agent?id={agent-id}. Agent id lowercases name, replaces runs outside a-z and 0-9 with one hyphen, trims hyphens, keeps 48 characters.
 
 ## Live now
 - Browser demo sealing agent actions with AES-GCM local encryption
 - AnomaPay identity via official SDK 2.0.1: local keyring, Pay Address, recipient validation, fingerprint-bound receipts
-- Public, auditor and owner receipt views
-- Agent registry: signature proof (personal_sign over agent, wallet, action, tx hash, commitment) plus on-chain tx verification per seal, tx age window 7 days max, trust score updated daily at 00:00 UTC capped at 10 points per day, Unclassified seals earn no variety, queued verified seals, 100 free seals per agent, public agent page. No seed, no custody, no funds move in a seal
-- Seal fee after quota near 0.000037 BNB planned; payment contract not live, nothing charged
-- Sealed JSON export, local browser storage
+- Public, auditor, owner receipt views
+- Agent registry with signature proof, on-chain tx verification, sender binding, action classification, 7-day tx window, duplicate tx refusal
+- Trust score updates daily at 00:00 UTC, queued verified seals, 4 points per scored receipt, 6-point first classified action variety bonus, 10-point daily cap, 100-point total cap
+- First 100 verified seals per agent free
+- Public agent page with masked wallet, score, quota, queued and scored entries, tx hashes, fingerprints; amount, counterparty, strategy stay sealed
+- Sealed JSON export and local browser storage
 
-## Planned
-- BNB Chain commitment registry
-- Shielded AnomaPay settlement pending Heliax backend credentials
-- Agent SDK
-- Auditor disclosure links
-
-## Honest status
+## Fee and honest status
+- Planned seal fee after quota: near 0.000037 BNB
+- Payment contract is not live, nothing is charged or collected
 - No token launched, no sale open, no pool, no official contract yet
+- Shielded AnomaPay settlement remains planned pending Heliax backend credentials
+- Signature proof only: no seed, no custody, no allowance, no funds move in a seal
+
+## Errors
+- 400 invalid JSON or field format
+- 401 missing signature or signer mismatch
+- 404 tx absent, agent absent, unknown route
+- 409 identity binding conflict, fingerprint mismatch, duplicate commitment, duplicate tx
+- 422 invalid signature, failed tx, sender mismatch, action mismatch, tx older than 7 days, future tx timestamp
+- 502 BSC RPC unavailable; retry identical signed payload later
 
 ## Pages
 - https://lusentinel.fun/agent
