@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -27,7 +27,7 @@
 
 <figure class="plate-wrap">
 <div class="specimen">
-<div class="frame"><img src="/assets/specimen.webp?v=5" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
+<div class="frame"><img src="/assets/specimen.webp?v=6" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
 <figcaption class="caption"><span class="fig">FIG. 1</span><p>Sentinel hand, gold wax, one sealed action. A brass press closes over an agent receipt; amount, counterparty and strategy disappear under wax, validity remains on record.</p><span class="credit">Plate Nº 01</span></figcaption>
 </div>
 </figure>
@@ -53,6 +53,14 @@
 </div>
 <div class="chips" id="amountChips"><button type="button" data-amt="0.10">0.10 BNB</button><button type="button" data-amt="0.42" class="on">0.42 BNB</button><button type="button" data-amt="1.00">1.00 BNB</button><button type="button" data-amt="4.20">4.20 BNB</button></div>
 <div class="field"><label for="fCounter">Counterparty wallet</label><input id="fCounter" value="0x8f3c000000000000000000000000000000004f2a" autocomplete="off" spellcheck="false"></div>
+<div class="anoma-panel" id="anomaPanel">
+<h4>ANOMAPAY IDENTITY · SDK 2.0.1</h4>
+<p>Identity derives locally from an owner passphrase through official Anoma SDK keyring code. Pay Address stays in browser memory. Receipts carry a fingerprint in public and auditor views; full Pay Address opens for owner only. Shielded settlement stays a next step pending Heliax backend credentials. No funds move in a demo seal.</p>
+<div class="anoma-addr" id="anomaAddr">No AnomaPay identity derived yet. Enter an owner passphrase, then derive identity.</div>
+<div class="cta"><button class="ghost" id="anomaBtn" type="button">Derive AnomaPay identity</button><button class="ghost" id="anomaCopy" type="button">Copy Pay Address</button></div>
+<div class="field"><label for="fRecipient">Recipient Pay Address · Optional</label><input id="fRecipient" value="" placeholder="Paste a recipient Pay Address" autocomplete="off" spellcheck="false"></div>
+<div class="anoma-status" id="anomaStatus" role="status" aria-live="polite">ANOMAPAY · IDENTITY NOT DERIVED</div>
+</div>
 <div class="field"><label for="fStrategy">Strategy note · Sealed</label><textarea id="fStrategy" rows="2">Launch before pool open, disclose after settlement</textarea></div>
 <div class="field"><label for="fPass">Owner passphrase</label><input id="fPass" type="password" value="" placeholder="Choose a passphrase, 4+ characters" autocomplete="new-password"><div class="meter"><i id="passMeter"></i></div><div class="meterlabel" id="passLabel">SEAL STRENGTH · EMPTY</div></div>
 <div class="cta"><button class="primary" id="sealBtn" type="button">Seal a receipt</button><button class="ghost" id="openBtn" type="button">Open as owner</button></div>
@@ -79,6 +87,7 @@
 <div class="rrow"><span>VALIDITY</span><b id="rValid">Sealed proof</b></div>
 <div class="rrow"><span>COMMITMENT</span><b id="rCommit">Seal to generate</b></div>
 <div class="rrow"><span>SEALED AT</span><b id="rTime">Awaiting first seal</b></div>
+<div class="rrow"><span>ANOMAPAY</span><b id="rAnoma">Fingerprint pending</b></div>
 <div class="rrow"><span>CHAIN</span><b>BNB Chain</b></div>
 <div class="rrow"><span>RECEIPT Nº</span><b id="rNo">LS-0001</b></div>
 <div class="stamp"><div class="handle"></div><div class="neck"></div><div class="die"></div></div>
@@ -145,5 +154,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/app.js?v=5"></script>
+<script src="/assets/anoma-identity.js?v=6"></script>
+<script src="/assets/app.js?v=6"></script>
 </body></html>
