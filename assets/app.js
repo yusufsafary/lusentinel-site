@@ -11,7 +11,61 @@ async function shaHex(text){
  const h=await crypto.subtle.digest('SHA-256',enc.encode(text));
  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-let current=null,view='public',opened=null,anomaIdentity=null,anomaRecipient=null;
+let current=null,view='public',opened=null,anomaIdentity=null,anomaRecipient=null,pendingSeal=null;
+function sealMessage(agent,wallet,action,txHash,commitment){return 'Lusentinel seal\nAgent: '+agent+'\nWallet: '+String(wallet).toLowerCase()+'\nAction: '+action+'\nTx: '+String(txHash).toLowerCase()+'\nCommitment: '+String(commitment).toLowerCase();}
+function validSignature(sig){return /^0x[0-9a-fA-F]{130}$/.test(String(sig||'').trim());}
+function showSigProof(){
+ const m=$('sigMessage'),st=$('sigStatus');if(!m||!pendingSeal)return;
+ m.textContent=pendingSeal.message;
+ if(st){st.textContent='SIGNATURE PROOF REQUIRED · SIGN WITH AGENT WALLET OR PASTE SIGNATURE FROM AGENT';st.classList.remove('ok');}
+ const sb=$('sealBtn');if(sb)sb.textContent='Register with signature proof';
+}
+function clearSigProof(){
+ pendingSeal=null;
+ const m=$('sigMessage');if(m)m.textContent='Press Seal first. Canonical message appears here after commitment calculation.';
+ const st=$('sigStatus');if(st){st.textContent='SIGNATURE PROOF · AWAITING COMMITMENT';st.classList.remove('ok');}
+ const sb=$('sealBtn');if(sb)sb.textContent='Seal a receipt';
+}
+async function completeRegistration(){
+ if(!pendingSeal)return false;
+ const sig=($('fSignature')?$('fSignature').value.trim():'');
+ if(!validSignature(sig)){
+  $('status').textContent='SIGNATURE PROOF REQUIRED · REGISTRY NOT CALLED';
+  toast('Signature proof required');showSigProof();
+  const f=$('fSignature');if(f)f.focus();
+  return false;
+ }
+ const pend=pendingSeal;
+ const ok=await registerSeal(pend.rec,pend.agent,sig);
+ if(ok){clearSigProof();const f=$('fSignature');if(f)f.value='';}
+ return ok;
+}
+async function signProof(){
+ if(!pendingSeal){$('status').textContent='PRESS SEAL FIRST · COMMITMENT COMES BEFORE SIGNING';toast('Press Seal first');return;}
+ if(!window.ethereum||!window.ethereum.request){
+  $('status').textContent='NO WALLET FOUND · PASTE SIGNATURE FROM AGENT';
+  toast('No wallet found · paste signature');
+  const f=$('fSignature');if(f)f.focus();
+  return;
+ }
+ try{
+  const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+  const account=String((accounts&&accounts[0])||'').toLowerCase();
+  if(account&&account!==pendingSeal.rec.wallet){
+   $('status').textContent='SIGNER WALLET MISMATCH · SWITCH WALLET TO AGENT WALLET';
+   toast('Signer wallet mismatch');return;
+  }
+  const hex='0x'+[...enc.encode(pendingSeal.message)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const sig=await window.ethereum.request({method:'personal_sign',params:[hex,account||pendingSeal.rec.wallet]});
+  if(!validSignature(sig)){$('status').textContent='WALLET RETURNED INVALID SIGNATURE';toast('Invalid signature');return;}
+  $('fSignature').value=sig;
+  const st=$('sigStatus');if(st){st.textContent='SIGNATURE PROOF READY · REGISTERING';st.classList.add('ok');}
+  await completeRegistration();
+ }catch(e){
+  $('status').textContent='SIGNING REFUSED · SIGNATURE PROOF REQUIRED';
+  toast('Signing refused');
+ }
+}
 function maskWallet(w){return w&&w.length>10?w.slice(0,6)+'••••'+w.slice(-4):'••••••••';}
 function render(){
  if(!current)return;
@@ -60,6 +114,7 @@ function renderSaved(){
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{current=loadAll()[+b.dataset.load];opened=null;view='public';render();document.getElementById('receiptAnchor').scrollIntoView({behavior:'smooth'});});
 }
 async function sealReceipt(){
+ if(pendingSeal){await completeRegistration();return;}
  const agent=$('fAgent').value.trim()||'Unnamed agent';
  const wallet=($('fWallet')?$('fWallet').value.trim().toLowerCase():'');const txHash=($('fTx')?$('fTx').value.trim().toLowerCase():'');
  if(!/^0x[0-9a-f]{40}$/.test(wallet)){$('status').textContent='AGENT WALLET REQUIRED · 0X + 40 HEX';toast('Agent wallet required');$('fWallet').focus();return;}
@@ -91,8 +146,11 @@ async function sealReceipt(){
  const commitment=await shaHex(JSON.stringify(data)+b64(cipher));
  current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,wallet:data.wallet,txHash:data.txHash,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain',payFingerprint:data.payFingerprint,recipientFingerprint:data.recipientFingerprint,anomaSdk:'2.0.1'};
  opened=null;view='public';
- const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));registerSeal(current,agent);
- setTimeout(()=>{render();renderSaved();const sb=$('sealBtn');if(sb)sb.disabled=false;},900);
+ const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));
+ pendingSeal={rec:current,agent,message:sealMessage(agent,data.wallet,data.action,data.txHash,commitment)};
+ const fs=$('fSignature');if(fs)fs.value='';
+ showSigProof();
+ setTimeout(()=>{render();renderSaved();const sb=$('sealBtn');if(sb)sb.disabled=false;showSigProof();$('status').textContent='SIGNATURE PROOF REQUIRED · RECEIPT SEALED LOCALLY, REGISTRY WAITING';const sp=$('sigPanel');if(sp)sp.scrollIntoView({behavior:'smooth',block:'center'});},900);
 }
 async function openReceipt(){
  if(!current){$('status').textContent='SEAL A RECEIPT FIRST';toast('Seal a receipt first');return;}
@@ -127,6 +185,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const ac=$('anomaCopy');if(ac)ac.onclick=async()=>{if(!anomaIdentity){toast('Derive identity first');return;}try{await navigator.clipboard.writeText(anomaIdentity.payAddress);toast('Pay Address copied');}catch(e){toast('Copy blocked by browser');}};
  const fr=$('fRecipient');if(fr)fr.addEventListener('input',async()=>{const s=$('anomaStatus');const v=fr.value.trim();if(!v){renderAnoma();return;}const r=await window.LusentinelAnoma.validate(v);if(s){s.textContent=r.valid?('RECIPIENT PAY ADDRESS VALID · FP '+r.fingerprint):'RECIPIENT PAY ADDRESS INVALID';s.classList.toggle('ok',r.valid);}});
  $('sealBtn').onclick=sealReceipt;
+ const sgb=$('signBtn');if(sgb)sgb.onclick=signProof;
+ ['fAgent','fAction','fAmount','fWallet','fTx','fCounter','fStrategy','fPass','fRecipient'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{if(pendingSeal)clearSigProof();});});
+ const fa=$('fAction');if(fa)fa.addEventListener('change',()=>{if(pendingSeal)clearSigProof();});
  $('openBtn').onclick=openReceipt;
  $('exportBtn').onclick=exportReceipt;
  document.querySelectorAll('.viewtabs button').forEach(b=>b.onclick=()=>{
@@ -163,14 +224,22 @@ function renderTrust(d){
  const sb=$('shareBtn');if(sb){sb.disabled=false;sb.onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};}
  const av=$('agentViewBtn');if(av){av.href='/agent?id='+encodeURIComponent(d.id);}
 }
-async function registerSeal(rec,agent){
+async function registerSeal(rec,agent,signature){
+ if(!validSignature(signature)){
+  $('status').textContent='SIGNATURE PROOF REQUIRED · REGISTRY NOT CALLED';
+  toast('Signature proof required');
+  return false;
+ }
  try{
   const r=await fetch(REGISTRY+'/seal',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({agent,action:rec.action,commitment:rec.commitment,fingerprint:rec.payFingerprint,wallet:rec.wallet,txHash:rec.txHash})});
+   body:JSON.stringify({agent,action:rec.action,commitment:rec.commitment,fingerprint:rec.payFingerprint,wallet:rec.wallet,txHash:rec.txHash,signature:String(signature).trim()})});
   const d=await r.json();
-  if(r.ok){renderTrust(d);toast('Tx verified on-chain · queued · score updates '+String(d.nextScoreUpdate||'').slice(0,16).replace('T',' ')+' UTC');}
-  else{if(d.score!==undefined)renderTrust(d);const q=$('quotaMeta');if(q)q.textContent='SEAL REFUSED · '+String(d.error||'verification failed').toUpperCase();toast('Verification refused · no score');}
- }catch(e){const q=$('quotaMeta');if(q)q.textContent='REGISTRY UNREACHABLE · RECEIPT STILL SEALED LOCALLY';}
+  if(r.ok){renderTrust(d);toast('Tx verified on-chain · queued · score updates '+String(d.nextScoreUpdate||'').slice(0,16).replace('T',' ')+' UTC');return true;}
+  if(d.score!==undefined)renderTrust(d);
+  const q=$('quotaMeta');if(q)q.textContent='SEAL REFUSED · '+String(d.error||'verification failed').toUpperCase();
+  toast('Verification refused · no score');
+  return false;
+ }catch(e){const q=$('quotaMeta');if(q)q.textContent='REGISTRY UNREACHABLE · RECEIPT STILL SEALED LOCALLY';return false;}
 }
 async function loadAgentPage(){
  const box=$('agentPage');if(!box)return;
@@ -189,7 +258,7 @@ async function loadAgentPage(){
    +'<div class="qhead"><span>Free seals left</span><b>'+d.freeRemaining+' / 100</b></div>'
    +'<div class="qhead"><span>Actions proven</span><b>'+esc((d.actions||[]).join(' · '))+'</b></div>'
    +'<div class="qhead"><span>AnomaPay fingerprint</span><b>'+esc(d.fingerprint||'pending')+'</b></div>'
-   +'<p>Score counts on-chain verified receipts only and updates once daily at 00:00 UTC. Verified seals queue during a day. Amount, counterparty and strategy stay sealed.</p>'
+   +'<p>Score counts signature-proven, on-chain verified receipts only, capped at 10 points per day, and updates once daily at 00:00 UTC. Tx age window is 7 days max. Unclassified seals earn receipt points only, never variety. Amount, counterparty and strategy stay sealed.</p>'
    +'<div class="cta"><button class="primary" id="shareBtn2" type="button">Copy agent page link</button><a class="ghost" href="/#seal">Seal a receipt</a></div></div></div>'
    +'<div class="agent-entries">'+(d.entries||[]).map(e=>'<div><b>'+esc(e.id)+' · '+esc(e.action.toUpperCase())+' · '+esc(String(e.status||'').toUpperCase())+'</b><span><a href="'+esc(e.bscscan||'#')+'" target="_blank" rel="noopener">'+esc(e.txShort||e.commitment)+'</a></span><span>'+new Date(e.ts).toISOString().slice(0,10)+' · '+esc(e.fee.toUpperCase())+'</span></div>').join('')+'</div>';
   const b=$('shareBtn2');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};
@@ -206,7 +275,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.band,.form,.steps div,.ledger div,details.faq').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4*70)+'ms';io.observe(el);});
  const clock=document.getElementById('utcClock');
  if(clock)setInterval(()=>{clock.textContent=new Date().toUTCString().slice(17,25)+' UTC';},1000);
- document.querySelectorAll('#amountChips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#amountChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=document.getElementById('fAmount');if(f)f.value=b.dataset.amt;toast('Amount set · '+b.dataset.amt+' BNB');});
+ document.querySelectorAll('#amountChips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#amountChips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=document.getElementById('fAmount');if(f)f.value=b.dataset.amt;if(pendingSeal)clearSigProof();toast('Amount set · '+b.dataset.amt+' BNB');});
  const pass=document.getElementById('fPass'),meter=document.getElementById('passMeter'),pl=document.getElementById('passLabel');
  if(pass)pass.addEventListener('input',()=>{const v=pass.value;let sc=Math.min(100,v.length*9+(/[A-Z]/.test(v)?14:0)+(/[0-9]/.test(v)?14:0)+(/[^A-Za-z0-9]/.test(v)?18:0));if(meter)meter.style.width=sc+'%';if(pl)pl.textContent='SEAL STRENGTH · '+(sc===0?'EMPTY':sc<35?'LIGHT WAX':sc<70?'FIRM SEAL':'PRESS GRADE');});
  const act=document.getElementById('fAction'),ra=document.getElementById('rAction');
@@ -215,7 +284,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(copy)copy.onclick=async()=>{if(!current){toast('Seal a receipt first');return;}const c=document.getElementById('rCommit');try{await navigator.clipboard.writeText(current?current.commitment:(c?c.textContent:''));toast('Commitment copied');}catch(e){toast('Copy blocked by browser');}};
  document.querySelectorAll('.steps div').forEach(d=>d.onclick=()=>{const f=document.getElementById('seal');if(f)f.scrollIntoView({behavior:'smooth'});});
  const seal=document.getElementById('sealBtn');
- if(seal){const old=seal.onclick;seal.onclick=async()=>{await old();setTimeout(()=>toast('Receipt sealed in gold wax'),950);};}
+ if(seal){const old=seal.onclick;seal.onclick=async()=>{await old();setTimeout(()=>toast(pendingSeal?'Signature proof required':'Receipt sealed in gold wax'),950);};}
 
 });
 document.querySelectorAll('[data-matrix]').forEach(c=>c.addEventListener('click',()=>{
