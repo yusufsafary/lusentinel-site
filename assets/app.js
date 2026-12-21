@@ -61,7 +61,10 @@ function renderSaved(){
 }
 async function sealReceipt(){
  const agent=$('fAgent').value.trim()||'Unnamed agent';
- const data={agent,action:$('fAction').value,amount:$('fAmount').value.trim()||'0',counterparty:$('fCounter').value.trim()||'0x0000000000000000000000000000000000000000',strategy:$('fStrategy').value.trim()||'Sealed strategy',created:Date.now()};
+ const wallet=($('fWallet')?$('fWallet').value.trim().toLowerCase():'');const txHash=($('fTx')?$('fTx').value.trim().toLowerCase():'');
+ if(!/^0x[0-9a-f]{40}$/.test(wallet)){$('status').textContent='AGENT WALLET REQUIRED · 0X + 40 HEX';toast('Agent wallet required');$('fWallet').focus();return;}
+ if(!/^0x[0-9a-f]{64}$/.test(txHash)){$('status').textContent='REAL TX HASH REQUIRED · NO TX, NO SCORE';toast('Real tx hash required');$('fTx').focus();return;}
+ const data={agent,wallet,txHash,action:$('fAction').value,amount:$('fAmount').value.trim()||'0',counterparty:$('fCounter').value.trim()||'0x0000000000000000000000000000000000000000',strategy:$('fStrategy').value.trim()||'Sealed strategy',created:Date.now()};
  const pass=$('fPass').value;
  const recipRaw=($('fRecipient')?$('fRecipient').value.trim():'');
  if(recipRaw){
@@ -86,7 +89,7 @@ async function sealReceipt(){
  const key=await keyFrom(pass,salt);
  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
  const commitment=await shaHex(JSON.stringify(data)+b64(cipher));
- current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain',payFingerprint:data.payFingerprint,recipientFingerprint:data.recipientFingerprint,anomaSdk:'2.0.1'};
+ current={id:'LS-'+commitment.slice(0,4).toUpperCase(),action:data.action,wallet:data.wallet,txHash:data.txHash,agentPublic:agent,created:data.created,commitment,salt:b64(salt),iv:b64(iv),cipher:b64(cipher),chain:'BNB Chain',payFingerprint:data.payFingerprint,recipientFingerprint:data.recipientFingerprint,anomaSdk:'2.0.1'};
  opened=null;view='public';
  const list=loadAll();list.unshift(current);saveAll(list.slice(0,24));registerSeal(current,agent);
  setTimeout(()=>{render();renderSaved();const sb=$('sealBtn');if(sb)sb.disabled=false;},900);
@@ -151,7 +154,7 @@ function agentSlug(n){return String(n||'').toLowerCase().trim().replace(/[^a-z0-
 function renderTrust(d){
  const sc=$('trustScore');if(!sc||!d)return;
  sc.innerHTML=d.score+'<i>/100</i>';
- $('trustMeta').textContent=d.agent+' · '+d.receipts+' VERIFIED RECEIPTS · '+(d.actions||[]).join(' · ').toUpperCase();
+ $('trustMeta').textContent=d.agent+' · '+d.scoredReceipts+' SCORED · '+d.pendingReceipts+' QUEUED · NEXT UPDATE '+String(d.nextScoreUpdate||'').slice(0,16).replace('T',' ')+' UTC';
  $('quotaBar').style.width=Math.min(100,d.receipts)+'%';
  $('quotaMeta').innerHTML='<b>'+d.freeRemaining+' / 100</b> FREE SEALS LEFT';
  $('feeMeta').textContent=d.freeRemaining>0?'FREE QUOTA ACTIVE · NO FEE DUE':'FREE QUOTA USED · FEE ≈0.000037 BNB PER SEAL · PAYMENT CONTRACT NOT LIVE · NOTHING CHARGED';
@@ -163,10 +166,10 @@ function renderTrust(d){
 async function registerSeal(rec,agent){
  try{
   const r=await fetch(REGISTRY+'/seal',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({agent,action:rec.action,commitment:rec.commitment,fingerprint:rec.payFingerprint})});
+   body:JSON.stringify({agent,action:rec.action,commitment:rec.commitment,fingerprint:rec.payFingerprint,wallet:rec.wallet,txHash:rec.txHash})});
   const d=await r.json();
-  if(r.ok){renderTrust(d);toast('Trust score updated · '+d.score+'/100');}
-  else if(d.score!==undefined){renderTrust(d);}
+  if(r.ok){renderTrust(d);toast('Tx verified on-chain · queued · score updates '+String(d.nextScoreUpdate||'').slice(0,16).replace('T',' ')+' UTC');}
+  else{if(d.score!==undefined)renderTrust(d);const q=$('quotaMeta');if(q)q.textContent='SEAL REFUSED · '+String(d.error||'verification failed').toUpperCase();toast('Verification refused · no score');}
  }catch(e){const q=$('quotaMeta');if(q)q.textContent='REGISTRY UNREACHABLE · RECEIPT STILL SEALED LOCALLY';}
 }
 async function loadAgentPage(){
@@ -180,12 +183,15 @@ async function loadAgentPage(){
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   box.innerHTML='<div class="trust-grid"><div class="trust-score"><div class="big">'+d.score+'<i>/100</i></div><div class="cap">Trust score<br>'+esc(d.agent)+'</div></div>'
    +'<div class="quota"><div class="qhead"><span>Verified receipts</span><b>'+d.receipts+'</b></div>'
+   +'<div class="qhead"><span>Scored · Queued</span><b>'+d.scoredReceipts+' · '+d.pendingReceipts+'</b></div>'
+   +'<div class="qhead"><span>Next score update</span><b>'+esc(String(d.nextScoreUpdate||'').slice(0,16).replace('T',' '))+' UTC</b></div>'
+   +'<div class="qhead"><span>Agent wallet</span><b>'+esc(d.wallet||'pending')+'</b></div>'
    +'<div class="qhead"><span>Free seals left</span><b>'+d.freeRemaining+' / 100</b></div>'
    +'<div class="qhead"><span>Actions proven</span><b>'+esc((d.actions||[]).join(' · '))+'</b></div>'
    +'<div class="qhead"><span>AnomaPay fingerprint</span><b>'+esc(d.fingerprint||'pending')+'</b></div>'
-   +'<p>Score rises with verified receipts and action variety: mint, claim, trade, launch, payment. Amount, counterparty and strategy stay sealed. Public record shows fingerprints and validity only.</p>'
+   +'<p>Score counts on-chain verified receipts only and updates once daily at 00:00 UTC. Verified seals queue during a day. Amount, counterparty and strategy stay sealed.</p>'
    +'<div class="cta"><button class="primary" id="shareBtn2" type="button">Copy agent page link</button><a class="ghost" href="/#seal">Seal a receipt</a></div></div></div>'
-   +'<div class="agent-entries">'+(d.entries||[]).map(e=>'<div><b>'+esc(e.id)+' · '+esc(e.action.toUpperCase())+'</b><span>'+esc(e.commitment)+'…</span><span>'+new Date(e.ts).toISOString().slice(0,10)+' · '+esc(e.fee.toUpperCase())+'</span></div>').join('')+'</div>';
+   +'<div class="agent-entries">'+(d.entries||[]).map(e=>'<div><b>'+esc(e.id)+' · '+esc(e.action.toUpperCase())+' · '+esc(String(e.status||'').toUpperCase())+'</b><span><a href="'+esc(e.bscscan||'#')+'" target="_blank" rel="noopener">'+esc(e.txShort||e.commitment)+'</a></span><span>'+new Date(e.ts).toISOString().slice(0,10)+' · '+esc(e.fee.toUpperCase())+'</span></div>').join('')+'</div>';
   const b=$('shareBtn2');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};
  }catch(e){box.innerHTML='<p>Registry unreachable right now. Try again shortly.</p>';}
 }
