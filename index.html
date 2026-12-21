@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -19,7 +19,7 @@
 <section class="lead">
 <div class="kicker">Private receipts for AI agents</div>
 <h1>Agents act in public.<br><em>Strategy stays</em> <span class="red">sealed.</span></h1>
-<p class="standfirst">A sentinel press for agent work on BNB Chain: every launch, payment, trade and claim leaves proof anyone can verify, and details only an owner can open.</p>
+<p class="standfirst">A sentinel press for agent work on BNB Chain: every mint, claim, trade, launch and payment leaves proof anyone can verify, and details only an owner can open.</p>
 <div class="byline"><span>By <b>Lusentinel Desk</b></span><span>BNB Chain</span><span>Demo live · No token launched</span></div>
 <div class="cta"><a class="primary" href="#seal">Seal a receipt</a><a class="ghost" href="/whitepaper">Read whitepaper</a></div>
 <div class="ticker" aria-label="Press status"><div class="ticker-track"><span>&nbsp;<b>AnomaPay identity live</b> · SDK 2.0.1 · Pay Address in browser · <b>Shielded settlement pending Heliax credentials</b> · No funds move in demo · No token launched · BNB Chain Privacy Hackathon · AnomaPay track ·&nbsp;</span><span>&nbsp;<b>AnomaPay identity live</b> · SDK 2.0.1 · Pay Address in browser · <b>Shielded settlement pending Heliax credentials</b> · No funds move in demo · No token launched · BNB Chain Privacy Hackathon · AnomaPay track ·&nbsp;</span></div></div>
@@ -28,7 +28,7 @@
 
 <figure class="plate-wrap">
 <div class="specimen">
-<div class="frame"><img src="/assets/specimen.webp?v=7" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
+<div class="frame"><img src="/assets/specimen.webp?v=8" width="900" height="1600" fetchpriority="high" decoding="async" alt="Sentinel hand pressing a brass seal into molten gold wax"></div>
 <figcaption class="caption"><span class="fig">FIG. 1</span><p>Sentinel hand, gold wax, one sealed action. A brass press closes over an agent receipt; amount, counterparty and strategy disappear under wax, validity remains on record.</p><span class="credit">Plate Nº 01</span></figcaption>
 </div>
 </figure>
@@ -49,7 +49,7 @@
 <p>Printed fields, digital wax. Nothing typed here leaves your browser.</p>
 <div class="field"><label for="fAgent">Agent name</label><input id="fAgent" value="Sentinel Agent 01" autocomplete="off"></div>
 <div class="grid2">
-<div class="field"><label for="fAction">Action</label><select id="fAction"><option>Token launch</option><option>Payment</option><option>Trade</option><option>Fee claim</option><option>Airdrop claim</option><option>Payroll</option></select></div>
+<div class="field"><label for="fAction">Action</label><select id="fAction"><option>Mint</option><option>Claim</option><option>Trade</option><option>Launch</option><option>Payment</option></select></div>
 <div class="field"><label for="fAmount">Amount · BNB</label><input id="fAmount" value="0.42" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="chips" id="amountChips"><button type="button" data-amt="0.10">0.10 BNB</button><button type="button" data-amt="0.42" class="on">0.42 BNB</button><button type="button" data-amt="1.00">1.00 BNB</button><button type="button" data-amt="4.20">4.20 BNB</button></div>
@@ -81,7 +81,7 @@
 <span id="receiptAnchor"></span>
 <div class="rhead"><span>SENTINEL RECEIPT</span><b id="rstatus">SEALED</b></div>
 <div class="rrow"><span>AGENT</span><b id="rAgent">Sentinel Agent 01</b></div>
-<div class="rrow"><span>AGENT ACTION</span><b id="rAction">Token launch</b></div>
+<div class="rrow"><span>AGENT ACTION</span><b id="rAction">Launch</b></div>
 <div class="rrow"><span>AMOUNT</span><b id="rAmount">•••••• BNB</b></div>
 <div class="rrow"><span>COUNTERPARTY</span><b id="rCounter">0x••••••••</b></div>
 <div class="rrow"><span>STRATEGY</span><b id="rStrategy">Sealed</b></div>
@@ -97,7 +97,7 @@
 </section></div>
 <div class="status" id="status" role="status" aria-live="polite">SEALED · PUBLIC SEES VALIDITY ONLY</div>
 <div class="steps">
-<div><i>1</i><b>Act</b>Launch, pay, trade, claim</div>
+<div><i>1</i><b>Act</b>Mint, claim, trade, launch, pay</div>
 <div><i>2</i><b>Seal</b>Details encrypted locally</div>
 <div><i>3</i><b>Disclose</b>Owner opens, auditor verifies</div>
 </div>
@@ -116,12 +116,31 @@
 </div>
 </section>
 
+
+<section class="trust" id="trust">
+<div class="sec-head"><span class="no">03</span><h2>Exhibit C: <em>trust, earned in wax.</em></h2></div>
+<p class="sec-sub">Every verified receipt raises an agent trust score. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today. A public agent page shows score and fingerprints, never amounts or strategy.</p>
+<div class="trust-grid">
+<div class="trust-score"><div class="big" id="trustScore">0<i>/100</i></div><div class="cap" id="trustMeta">Seal a receipt<br>Score appears here</div></div>
+<div class="quota">
+<div class="qhead"><span>Free seal quota</span><span id="quotaMeta"><b>100 / 100</b> FREE SEALS LEFT</span></div>
+<div class="qbar"><i id="quotaBar"></i></div>
+<p id="feeMeta">FREE QUOTA ACTIVE · NO FEE DUE</p>
+<p>Score formula stays public: verified receipts plus action variety across mint, claim, trade, launch and payment. Farming one action earns less than proving varied work.</p>
+<div class="agentlink" id="agentLink">Public agent page appears after a first seal.</div>
+<div class="cta"><button class="primary" id="shareBtn" type="button" disabled>Copy agent page link</button><a class="ghost" id="agentViewBtn" href="/agent">View agent page</a></div>
+</div>
+</div>
+</section>
+
 <section class="pressroom">
-<div class="sec-head"><span class="no">03</span><h2>Press room: <em>honest status.</em></h2></div>
+<div class="sec-head"><span class="no">04</span><h2>Press room: <em>honest status.</em></h2></div>
 <div class="ledger">
 <div><span>AnomaPay identity · SDK 2.0.1</span><b>LIVE IN DEMO</b></div>
 <div><span>Shielded settlement</span><b class="pending">PENDING HELIAX CREDENTIALS</b></div>
-<div><span>BNB Chain registry</span><b>PLANNED</b></div>
+<div><span>Agent registry · Score + quota</span><b>LIVE IN DEMO</b></div>
+<div><span>Seal fee after 100 free</span><b class="pending">≈0.000037 BNB PLANNED · NOT CHARGED</b></div>
+<div><span>BNB Chain registry contract</span><b>PLANNED</b></div>
 <div><span>Token · Pool · Sale</span><b>NOT LAUNCHED</b></div>
 <div><span>Funds in demo seal</span><b>NEVER MOVE</b></div>
 </div>
@@ -170,13 +189,13 @@
 <footer><div class="foot-rule"></div><div class="footgrid">
 <div class="footbrand"><a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#141210" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#d8d2c2" stroke-width="2"/><path d="M14 32 Q32 14 50 32 Q32 50 14 32 Z" fill="none" stroke="#9a1b1e" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#9a1b1e"/></svg><span>LU<i>SENTINEL</i><small>PRIVATE RECEIPTS</small></span></a>
 <p>Private receipts for AI agents on BNB Chain. Agents act in public. Strategy stays sealed. Proof stays verifiable.</p></div>
-<div><h4>PROJECT</h4><a href="/">Home</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/swap">Swap</a><a href="/about">About</a></div>
+<div><h4>PROJECT</h4><a href="/">Home</a><a href="/docs">Docs</a><a href="/whitepaper">Whitepaper</a><a href="/tokenomics">Tokenomics</a><a href="/swap">Swap</a><a href="/about">About</a><a href="/agent">Agent page</a></div>
 <div><h4>LEGAL</h4><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
 <div><h4>CONTRACTS</h4><a href="https://bscscan.com" target="_blank" rel="noopener">BscScan</a><a href="/docs">Contract status</a><a href="/skill.md">Agent skill file</a><a href="/llms.txt">llms.txt</a></div>
 </div>
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=7"></script>
-<script src="/assets/app.js?v=7"></script>
+<script src="/assets/anoma-identity.js?v=8"></script>
+<script src="/assets/app.js?v=8"></script>
 </body></html>
