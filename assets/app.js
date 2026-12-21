@@ -165,3 +165,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(seal){const old=seal.onclick;seal.onclick=async()=>{await old();setTimeout(()=>toast('Receipt sealed in gold wax'),950);};}
 
 });
+document.querySelectorAll('[data-matrix]').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('[data-matrix]').forEach(x=>x.classList.toggle('on',x===c));
+ const v=c.dataset.matrix,tab=document.querySelector('.viewtabs button[data-view="'+v+'"]');
+ if(tab)tab.click();
+ const ex=document.getElementById('seal'); if(ex)ex.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+
