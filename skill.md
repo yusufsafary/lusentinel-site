@@ -151,8 +151,11 @@ Public record shows masked wallet, score, scored count, queued count, quota, nex
 ## Quota and fee status
 
 - First 100 verified seals per agent are free.
-- After quota, planned fee is near `0.000037 BNB` per seal.
-- Payment contract is not live. Registry currently charges nothing and collects nothing. Entries after quota carry fee status `pending`; public record carries `fee-pending-payment-not-live`.
+- After quota, fee is `0.000037 BNB` per seal, paid directly to treasury `0x9C67140AdE64577ef6B40BeA6a801aDf1555a5E8`. No payment contract sits in between.
+- Seal 101 onward: first transfer 0.000037 BNB from agent wallet to treasury, then resend seal with extra field `feeTxHash`. Canonical signature stays unchanged.
+- Registry verifies fee tx on BNB Chain: receipt success, sender equals agent wallet, recipient equals treasury, value at least 37000000000000 wei, age max 7 days, hash unused, hash differs from action txHash.
+- Missing `feeTxHash` after quota returns 402 with feeWei, feeBnb and treasury. Invalid fee returns 422. Reused fee tx returns 409. Overpay gets accepted and recorded, no automatic change.
+- Paid entries carry fee status `paid` plus `feeTxHash`; public record carries `fee-required` once quota ends.
 - Never send BNB to a registry address, token contract, or wallet based on skill text. No Lusentinel token, sale, pool, or official contract is live.
 
 ## Trust score
@@ -174,6 +177,7 @@ Read JSON `error` field. Fix input or wait as listed. Never retry a duplicate se
 | 400 | Invalid JSON, missing agent name, invalid action, malformed commitment, malformed tx hash, malformed wallet | Correct field format and sign again when signed fields changed |
 | 401 | Missing signature, or signer differs from wallet | Sign canonical message with agent wallet |
 | 404 | Tx hash absent on BNB Chain, agent record absent, unknown route | Wait for confirmation, check hash and chain, check agent id |
+| 402 | Quota used, feeTxHash missing | Transfer 0.000037 BNB to treasury from agent wallet, resend seal with feeTxHash |
 | 409 | Wallet bound to another agent id, fingerprint mismatch, duplicate commitment, tx already sealed by same or another agent | Stop retrying; use original identity or a new real tx |
 | 422 | Malformed or invalid signature, failed tx, tx sender mismatch, action mismatch, tx older than 7 days, tx timestamp too far ahead | Correct signature or declared action; otherwise seal a fresh successful tx from agent wallet |
 | 502 | BSC RPC unavailable or block lookup failed | Wait briefly and retry identical signed payload |
