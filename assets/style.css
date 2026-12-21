@@ -413,3 +413,67 @@ button:disabled{opacity:.42;cursor:not-allowed}
  h1{font-size:37px}
 }
 
+/* ===== v7 super max: living seal press ===== */
+body{background-image:radial-gradient(rgba(20,18,16,.045) 1px,transparent 1.3px),linear-gradient(180deg,#fffef9,#fdfcf8 420px)}
+.masthead{position:relative}
+.edition-seal{position:absolute;right:2%;top:6px;width:92px;height:92px;pointer-events:none}
+.edition-seal svg{width:100%;height:100%;animation:sealspin 46s linear infinite}
+.edition-seal text{font-family:var(--mono);font-size:8.2px;letter-spacing:.32em;fill:var(--red);text-transform:uppercase}
+.edition-seal .core{font-family:var(--display);font-size:26px;fill:var(--ink)}
+@keyframes sealspin{to{transform:rotate(360deg)}}
+.ticker{margin:18px -18px 0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);overflow:hidden;background:var(--ink);color:var(--paper)}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:9px 0;white-space:nowrap}
+.ticker b{color:var(--gold2);font-weight:700}
+@keyframes tick{to{transform:translateX(-50%)}}
+.lead h1 .red{position:relative}
+.specimen{border:2px solid var(--ink);outline:1px solid var(--hair);outline-offset:5px;box-shadow:14px 14px 0 var(--soft),14px 14px 0 1px var(--hair)}
+.specimen .frame:after{content:"PLATE Nº 01 · GOLD WAX · BNB CHAIN";position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:9px;letter-spacing:.28em;color:#fff;background:rgba(20,18,16,.72);padding:7px 10px}
+.strip b{font-size:clamp(30px,6vw,44px)}
+.anoma-panel{background:var(--ink);color:#f4ecd8;border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(240,185,11,.35);padding:20px}
+.anoma-panel h4{color:var(--gold2);font-size:12px}
+.anoma-panel p{color:#e8dfc8}
+.anoma-addr{border:1px dashed rgba(240,185,11,.55);padding:12px;background:rgba(255,255,255,.04)}
+.anoma-panel .field label{color:#cbbd93}
+.anoma-panel .field input{color:#fff;border-bottom-color:var(--gold2)}
+.anoma-panel .field input::placeholder{color:#8d8265}
+.anoma-panel .cta .ghost{color:var(--paper);border-color:var(--gold2)}
+.anoma-panel .cta .ghost:hover{background:rgba(240,185,11,.16)}
+.anoma-status{color:var(--gold2)}
+.anoma-status.ok{color:#7ee2a0}
+.receipt{box-shadow:0 42px 70px rgba(20,18,16,.28),0 6px 18px rgba(20,18,16,.16)}
+.wax{animation:waxglow 3.6s ease-in-out infinite}
+@keyframes waxglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+.matrix{margin-top:64px}
+.matrix-grid{display:grid;gap:0;border:2px solid var(--ink);background:#fff}
+.matrix-col{padding:22px 20px 18px;border-top:1px solid var(--hair);cursor:pointer;transition:background .25s;text-align:left;width:100%;font:inherit;color:inherit}
+.matrix-col:first-child{border-top:0}
+.matrix-col .mno{font-family:var(--display);font-size:38px;font-weight:700;color:var(--red);line-height:1}
+.matrix-col h3{font-family:var(--display);font-size:28px;margin:6px 0 4px}
+.matrix-col p{font-size:15px;line-height:1.6;color:#3c382f}
+.matrix-col ul{list-style:none;padding:0;margin-top:14px}
+.matrix-col li{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:8px 0;border-bottom:1px dotted var(--hair);text-transform:uppercase}
+.matrix-col li b{color:var(--red)}
+.matrix-col li b.yes{color:#1d6b3a}
+.matrix-col.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.pressroom{margin-top:64px;border-top:3px solid var(--rule);padding-top:16px}
+.pressroom .ledger div b.pending{color:var(--red)}
+.page h3{counter-increment:none}
+footer{margin-top:20px}
+@media(min-width:900px){
+ .edition-seal{width:118px;height:118px;right:4%}
+ .ticker{margin-left:-40px;margin-right:-40px}
+ .matrix-grid{grid-template-columns:repeat(3,1fr)}
+ .matrix-col{border-top:0;border-left:1px solid var(--hair);padding:28px 26px}
+ .matrix-col:first-child{border-left:0}
+ .lead{padding-top:44px}
+}
+@media(max-width:899px){
+ .edition-seal{width:50px;height:50px;right:-2px;top:-4px;opacity:.95}
+ .masthead .word{font-size:clamp(34px,10vw,40px)}
+ .ticker{margin-left:-14px;margin-right:-14px}
+ .anoma-panel{padding:16px 14px;box-shadow:5px 5px 0 rgba(240,185,11,.35)}
+ .matrix{margin-top:48px}
+}
+@media(prefers-reduced-motion:reduce){.edition-seal svg,.ticker-track,.wax{animation:none!important}}
+
