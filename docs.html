@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -40,7 +40,9 @@
 })
 publish(receipt.commitment)
 disclose(receipt, audience="auditor")</pre>
-<p>Integration code shown here describes an intended interface. A published SDK does not exist yet.</p>
+<h3>AnomaPay identity, live in demo</h3>
+<p>Track locked: AnomaPay, BNB Chain Privacy Hackathon. Official SDK @anomaorg/anoma-app-sdk 2.0.1 runs in browser: WASM init, local keyring derivation from an owner passphrase, Pay Address display, recipient Pay Address validation with checksum decode, fingerprint binding inside each sealed receipt. Public and auditor views show fingerprint only. Owner view opens full Pay Address. Shielded settlement remains a next step pending Heliax backend credentials; demo seals move no funds and claim no settlement.</p>
+<p>Integration code shown here describes a receipt interface. Lusentinel SDK publication remains planned.</p>
 <h3>Disclosure rules</h3>
 <ul>
 <li>Owner disclosure reveals every field.</li>
@@ -59,5 +61,6 @@ disclose(receipt, audience="auditor")</pre>
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/app.js?v=5"></script>
+<script src="/assets/anoma-identity.js?v=6"></script>
+<script src="/assets/app.js?v=6"></script>
 </body></html>
