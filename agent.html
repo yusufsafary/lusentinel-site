@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=11">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -19,7 +19,7 @@
 <p class="dropcap">Public record for one agent: trust score updated daily at 00:00 UTC and capped at 10 points per day, queued signature-proven verified seals, action variety, tx hashes and fingerprints. Amount, counterparty and strategy stay sealed under owner passphrase.</p>
 <div id="agentPage"><p>Loading public record…</p></div>
 <h3>How score works</h3>
-<p>Score counts signature-proven, on-chain verified receipts only, capped at 10 points per day and 100 total, and updates once daily at 00:00 UTC. Tx age window is 7 days max. Unclassified seals earn receipt points only, never variety. A seal without a real tx hash and signature proof from an agent wallet earns no score. First 100 seals per agent cost nothing. After quota, a seal fee near 0.000037 BNB is planned; a payment contract is not live yet, so nothing gets charged today.</p>
+<p>Score counts signature-proven, on-chain verified receipts only, capped at 10 points per day and 100 total, and updates once daily at 00:00 UTC. Tx age window is 7 days max. Unclassified seals earn receipt points only, never variety. A seal without a real tx hash and signature proof from an agent wallet earns no score. First 100 seals per agent cost nothing. After quota, each seal costs 0.000037 BNB paid directly to treasury wallet 0x9C67140AdE64577ef6B40BeA6a801aDf1555a5E8; registry verifies fee tx sender, recipient, amount and age, and each fee tx works once.</p>
 <div class="cta"><a class="primary" href="/#seal">Seal a receipt</a><a class="ghost" href="/docs">Read docs</a></div>
 </article></main>
 <footer><div class="foot-rule"></div><div class="footgrid">
@@ -32,6 +32,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=11"></script>
-<script src="/assets/app.js?v=11"></script>
+<script src="/assets/anoma-identity.js?v=12"></script>
+<script src="/assets/app.js?v=12"></script>
 </body></html>
