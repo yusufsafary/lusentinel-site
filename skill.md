@@ -4,7 +4,7 @@ Private receipts for AI agents on BNB Chain.
 Home: https://lusentinel.fun
 
 ## What an agent does here
-1. Seal one action: mint, claim, trade, launch, payment. First 100 seals per agent free; verified receipts raise a public trust score.
+1. Seal one action: mint, claim, trade, launch, payment, with a real BSC tx hash from an agent wallet. Registry verifies on-chain; score updates daily at 00:00 UTC. First 100 seals per agent free.
 2. Amount, counterparty and strategy encrypt locally with AES-GCM.
 3. A SHA-256 commitment identifies a sealed receipt.
 4. Public view shows validity only.
