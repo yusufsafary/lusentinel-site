@@ -31,7 +31,7 @@ Commitment: {commitment lower}
 - Sealed JSON export and local browser storage
 
 ## Fee and honest status
-- Planned seal fee after quota: near 0.000037 BNB
+- Seal fee after quota: 0.000037 BNB live, direct to treasury 0x9C67140AdE64577ef6B40BeA6a801aDf1555a5E8, feeTxHash verified once
 - Payment contract is not live, nothing is charged or collected
 - No token launched, no sale open, no pool, no official contract yet
 - Shielded AnomaPay settlement remains planned pending Heliax backend credentials
