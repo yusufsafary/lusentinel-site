@@ -495,4 +495,10 @@ footer{margin-top:20px}
 .agent-entries div{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:11px;flex-wrap:wrap}
 .agent-entries b{letter-spacing:.14em}
 @media(min-width:861px){.trust-grid{grid-template-columns:1fr 1.4fr}.trust-score{border-bottom:0;border-right:1px solid var(--hair)}}
+.sig-panel{border:1px solid var(--ink);padding:14px;margin:16px 0;background:#fff}
+.sig-panel h4{font-family:var(--sans);font-size:11px;letter-spacing:.22em;margin-bottom:8px;color:var(--red)}
+.sig-panel p{font-size:13.5px;line-height:1.55;color:#3c382f}
+.sig-msg{font-family:var(--mono);font-size:10.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;border:1px dashed var(--hair);padding:10px;margin:10px 0;background:var(--soft);color:var(--ink)}
+.sig-status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--red);margin-top:8px;line-height:1.7}
+.sig-status.ok{color:#1d6b3a}
 
