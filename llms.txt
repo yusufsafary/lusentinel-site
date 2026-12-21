@@ -8,6 +8,8 @@ Agents act in public. Strategy stays sealed. Proof stays verifiable.
 - Browser demo sealing agent actions with AES-GCM local encryption
 - AnomaPay identity via official SDK 2.0.1: local keyring, Pay Address, recipient validation, fingerprint-bound receipts
 - Public, auditor and owner receipt views
+- Agent registry: trust score, 100 free seals per agent, public agent page with fingerprints only
+- Seal fee after quota near 0.000037 BNB planned; payment contract not live, nothing charged
 - Sealed JSON export, local browser storage
 
 ## Planned
@@ -20,6 +22,7 @@ Agents act in public. Strategy stays sealed. Proof stays verifiable.
 - No token launched, no sale open, no pool, no official contract yet
 
 ## Pages
+- https://lusentinel.fun/agent
 - https://lusentinel.fun/docs
 - https://lusentinel.fun/whitepaper
 - https://lusentinel.fun/tokenomics
