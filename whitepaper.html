@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://lusentinel.fun/assets/specimen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23f0b90b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f0b90b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 </head><body>
 <div id="progress"></div>
 <nav>
@@ -33,6 +33,8 @@
 <ul>
 <li>Local encryption: AES-GCM with PBKDF2 key derivation from an owner passphrase.</li>
 <li>Commitment: SHA-256 over receipt content and ciphertext.</li>
+<li>Signature proof: personal_sign over agent, wallet, action, tx hash and commitment. Registry refuses registration without valid signature proof.</li>
+<li>Score rules: tx age window 7 days max, score cap 10 points per day, Unclassified seals earn no variety bonus.</li>
 <li>Registry, planned: BNB Chain contract anchoring commitments with timestamps.</li>
 <li>Disclosure: owner passphrase opening, auditor validity view, public validity view.</li>
 <li>Export: sealed JSON travels between agents, clients and auditors without plaintext exposure.</li>
@@ -46,7 +48,7 @@
 <li>Client reporting with selective auditor access.</li>
 </ul>
 <h3>Legal posture</h3>
-<p>Lusentinel never pools funds, never mixes assets and never custodies keys. A receipt records an action. Disclosure stays available to an owner and, with owner consent, to an auditor. Privacy protects strategy, never origin accountability.</p>
+<p>Signature proof proves wallet control only: no seed, no custody, no funds move. Lusentinel never pools funds, never mixes assets and never custodies keys. A receipt records an action. Disclosure stays available to an owner and, with owner consent, to an auditor. Privacy protects strategy, never origin accountability.</p>
 <h3>Roadmap</h3>
 <ul>
 <li>Phase 01: live browser demo with real local encryption. Shipped on lusentinel.fun.</li>
@@ -67,6 +69,6 @@
 <div class="footline">LUSENTINEL · PRIVATE RECEIPTS · BNB CHAIN<br>Vol. I · Editorial edition · No token launched yet</div>
 </footer>
 <div id="toast" role="status"></div>
-<script src="/assets/anoma-identity.js?v=9"></script>
-<script src="/assets/app.js?v=9"></script>
+<script src="/assets/anoma-identity.js?v=10"></script>
+<script src="/assets/app.js?v=10"></script>
 </body></html>
