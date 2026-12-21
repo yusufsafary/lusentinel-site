@@ -218,7 +218,7 @@ function renderTrust(d){
  $('trustMeta').textContent=d.agent+' · '+d.scoredReceipts+' SCORED · '+d.pendingReceipts+' QUEUED · NEXT UPDATE '+String(d.nextScoreUpdate||'').slice(0,16).replace('T',' ')+' UTC';
  $('quotaBar').style.width=Math.min(100,d.receipts)+'%';
  $('quotaMeta').innerHTML='<b>'+d.freeRemaining+' / 100</b> FREE SEALS LEFT';
- $('feeMeta').textContent=d.freeRemaining>0?'FREE QUOTA ACTIVE · NO FEE DUE':'FREE QUOTA USED · FEE ≈0.000037 BNB PER SEAL · PAYMENT CONTRACT NOT LIVE · NOTHING CHARGED';
+ $('feeMeta').textContent=d.freeRemaining>0?'FREE QUOTA ACTIVE · NO FEE DUE':'FREE QUOTA USED · FEE 0.000037 BNB PER SEAL · LIVE · DIRECT TO TREASURY';
  const link=location.origin+'/agent?id='+encodeURIComponent(d.id);
  $('agentLink').textContent=link;
  const sb=$('shareBtn');if(sb){sb.disabled=false;sb.onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Agent page link copied');}catch(e){toast('Copy blocked by browser');}};}
